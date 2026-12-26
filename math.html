@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0369a1" />
+  <title>সাধারণ গণিত (SSC) — পূর্ণাঙ্গ সহজ সমাধান ও শর্টকাট গাইড</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #d97706;
+      --accent-bg: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --purple: #6d28d9;
+      --purple-bg: #f3e8ff;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #075985 0%, #0284c7 100%);
+      color: #fff;
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    header .inner { max-width: 820px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    header h1 { font-size: 20px; line-height: 1.2; }
+    header p { font-size: 13px; opacity: 0.92; }
+    .container { max-width: 820px; margin: 0 auto; padding: 16px; }
+    .toc {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .toc a:hover { background: var(--primary-light); border-color: var(--primary); }
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .ch-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .chapter h2 { font-size: 20px; color: #0c4a6e; margin-bottom: 10px; border-bottom: 2px solid var(--primary-light); padding-bottom: 6px; }
+    .chapter h3 { font-size: 16px; margin: 14px 0 6px; color: var(--text); }
+    .box {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 15px;
+    }
+    .formula { background: var(--accent-bg); border-left: 4px solid var(--accent); }
+    .shortcut { background: var(--purple-bg); border-left: 4px solid var(--purple); }
+    .solved { background: var(--success-bg); border-left: 4px solid var(--success); }
+    .box strong { color: #0f172a; }
+    .step { white-space: pre-line; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14.5px; overflow-x: auto; display: block; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: center; white-space: nowrap; }
+    th { background: var(--primary-light); color: #0c4a6e; font-weight: 700; }
+    ul { padding-left: 20px; margin: 6px 0; }
+    li { margin-bottom: 5px; font-size: 15px; }
+    .back-home {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <div>
+        <h1>📐 সাধারণ গণিত (SSC) — পূর্ণাঙ্গ সমাধান</h1>
+        <p>টিউটর ছাড়াই ধাপে ধাপে বোঝার সহজ গাইড ও বোর্ড অঙ্ক</p>
+      </div>
+      <a class="back-home" href="index.html">← হোম অ্যাপ</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="toc">
+      <a href="#ch1">১-২. বাস্তব সংখ্যা ও সেট</a>
+      <a href="#ch3">৩. বীজগাণিতিক রাশি</a>
+      <a href="#ch4">৪. সূচক ও লগারিদম</a>
+      <a href="#ch9">৯. ত্রিকোণমিতি (ছকসহ)</a>
+      <a href="#ch10">১০. দূরত্ব ও উচ্চতা</a>
+      <a href="#ch13">১৩. সসীম ধারা</a>
+      <a href="#ch16">১৬. পরিমিতি</a>
+      <a href="#ch17">১৭. পরিসংখ্যান</a>
+    </nav>
+
+    <!-- Ch 1-2 -->
+    <section class="chapter" id="ch1">
+      <span class="ch-badge">অধ্যায় ১ ও ২</span>
+      <h2>বাস্তব সংখ্যা ও সেট</h2>
+      <div class="box formula">
+        <strong>মূল সূত্রসমূহ:</strong>
+        <ul>
+          <li>মূলদ সংখ্যা = p/q আকারে লেখা যায় (যেমন 2, 0.5, √4 = 2, √9 = 3)</li>
+          <li>অমূলদ সংখ্যা = পূর্ণবর্গ নয় এমন রুট (√2, √3, √5) এবং π</li>
+          <li>পাওয়ার সেটের উপাদান সংখ্যা: <strong>n(P(A)) = 2ⁿ</strong> (n = উপাদান সংখ্যা)</li>
+          <li>সংযোগ সেট: <strong>n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</strong></li>
+        </ul>
+      </div>
+      <div class="box shortcut">
+        <strong>💡 মনে রাখার সহজ কৌশল:</strong><br>
+        • <strong>∪ (Union)</strong> দেখতে কাপের মতো সোজা → দুই সেটের সব উপাদান ঢেলে নাও (একই সংখ্যা দুবার নয়)।<br>
+        • <strong>∩ (Intersection)</strong> উল্টো → শুধু দুই সেটেই কমন (মিল) আছে এমন উপাদান নাও।
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান ১ (বোর্ড প্রশ্ন):</strong> A = {2, 3, 4}, B = {3, 4, 5} হলে A ∪ B, A ∩ B এবং P(A)-এর উপাদান সংখ্যা কত?
+        <div class="step">• A ∪ B = {2, 3, 4, 5} (সবগুলো একবার করে)
+• A ∩ B = {3, 4} (শুধু কমন)
+• A সেটে উপাদান n = 3টি → P(A)-এর উপাদান = 2³ = 8টি।</div>
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান ২:</strong> 0.3 এবং 0.4-এর মাঝে একটি মূলদ ও একটি অমূলদ সংখ্যা লেখো।
+        <div class="step">• মূলদ সংখ্যা: (0.3 + 0.4) ÷ 2 = 0.35
+• অমূলদ সংখ্যা: 0.3101101110... (অসীম অনাবৃত দশমিক)।</div>
+      </div>
+    </section>
+
+    <!-- Ch 3 -->
+    <section class="chapter" id="ch3">
+      <span class="ch-badge">অধ্যায় ৩</span>
+      <h2>বীজগাণিতিক রাশি (বর্গ ও ঘন)</h2>
+      <div class="box formula">
+        <strong>অবশ্যই মুখস্থ রাখবে (সকল সূত্র ও অনুসিদ্ধান্ত):</strong>
+        <ul>
+          <li>(a + b)² = a² + 2ab + b² | (a − b)² = a² − 2ab + b²</li>
+          <li>a² − b² = (a + b)(a − b)</li>
+          <li>a² + b² = (a + b)² − 2ab অথবা (a − b)² + 2ab</li>
+          <li>4ab = (a + b)² − (a − b)²</li>
+          <li>a³ + b³ = (a + b)³ − 3ab(a + b) | a³ − b³ = (a − b)³ + 3ab(a − b)</li>
+        </ul>
+      </div>
+      <div class="box shortcut">
+        <strong>💡 ৫ সেকেন্ডের MCQ শর্টকাট (SSC-তে সবচেয়ে বেশি আসে!):</strong><br>
+        • x + 1/x = k হলে → x² + 1/x² = <strong>k² − 2</strong><br>
+        • x − 1/x = k হলে → x² + 1/x² = <strong>k² + 2</strong><br>
+        • x + 1/x = k হলে → x³ + 1/x³ = <strong>k³ − 3k</strong><br>
+        • x − 1/x = k হলে → x³ − 1/x³ = <strong>k³ + 3k</strong>
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান ১ (ঢাকা বোর্ড স্টাইল):</strong> x + 1/x = 4 হলে, (ক) x² + 1/x² এবং (খ) x³ + 1/x³ এবং (গ) x⁴ + 1/x⁴ নির্ণয় করো।
+        <div class="step">(ক) x² + 1/x² = (x + 1/x)² − 2 = 4² − 2 = 16 − 2 = 14
+(খ) x³ + 1/x³ = (x + 1/x)³ − 3(x + 1/x) = 4³ − 3(4) = 64 − 12 = 52
+(গ) x⁴ + 1/x⁴ = (x² + 1/x²)² − 2 = 14² − 2 = 196 − 2 = 194।</div>
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান ২:</strong> a + b = √7 এবং a − b = √5 হলে, 8ab(a² + b²) এর মান কত?
+        <div class="step">আমরা জানি, 8ab(a² + b²) = 4ab × 2(a² + b²)
+• 4ab = (a+b)² − (a−b)² = (√7)² − (√5)² = 7 − 5 = 2
+• 2(a² + b²) = (a+b)² + (a−b)² = 7 + 5 = 12
+• উত্তর = 2 × 12 = 24।</div>
+      </div>
+    </section>
+
+    <!-- Ch 4 -->
+    <section class="chapter" id="ch4">
+      <span class="ch-badge">অধ্যায় ৪</span>
+      <h2>সূচক ও লগারিদম</h2>
+      <div class="box formula">
+        <strong>মূল সূত্রসমূহ:</strong>
+        <ul>
+          <li>aᵐ × aⁿ = aᵐ⁺ⁿ | aᵐ ÷ aⁿ = aᵐ⁻ⁿ | a⁰ = 1 | a⁻ⁿ = 1 / aⁿ</li>
+          <li>logₐ(a) = 1 | logₐ(1) = 0 | logₐ(Mʳ) = r · logₐ(M)</li>
+          <li>logₐ(MN) = logₐM + logₐN | logₐ(M/N) = logₐM − logₐN</li>
+        </ul>
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান ১:</strong> (2³ × 2⁴) ÷ 2⁵ এর মান নির্ণয় করো।
+        <div class="step">= 2³⁺⁴ ÷ 2⁵ = 2⁷ ÷ 2⁵ = 2⁷⁻⁵ = 2² = 4।</div>
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান ২:</strong> log₃(81) এর মান কত?
+        <div class="step">81 = 3 × 3 × 3 × 3 = 3⁴
+তাই log₃(3⁴) = 4 × log₃(3) = 4 × 1 = 4।</div>
+      </div>
+    </section>
+
+    <!-- Ch 9 -->
+    <section class="chapter" id="ch9">
+      <span class="ch-badge">অধ্যায় ৯</span>
+      <h2>ত্রিকোণমিতি (সম্পূর্ণ মানের ছকসহ)</h2>
+      <div class="box shortcut">
+        <strong>💡 কবিতা শর্টকাট:</strong><br>
+        • <strong>সাগরে লবণ অতি</strong> → sinθ = লম্ব / অতিভুজ<br>
+        • <strong>কবরে ভূত অতি</strong> → cosθ = ভূমি / অতিভুজ<br>
+        • <strong>টেরা লম্বা ভূত</strong> → tanθ = লম্ব / ভূমি
+      </div>
+      <h3>📊 ত্রিকোণমিতিক কোণের মানের ছক (মুখস্থ না করেই বুঝো)</h3>
+      <table>
+        <thead>
+          <tr><th>অনুপাত</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>sinθ</strong></td><td>0</td><td>1/2</td><td>1/√2</td><td>√3/2</td><td>1</td></tr>
+          <tr><td><strong>cosθ</strong></td><td>1</td><td>√3/2</td><td>1/√2</td><td>1/2</td><td>0</td></tr>
+          <tr><td><strong>tanθ</strong></td><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td>অসংজ্ঞায়িত</td></tr>
+        </tbody>
+      </table>
+      <div class="box formula">
+        <strong>মূল অভেদ:</strong> sin²θ + cos²θ = 1 | sec²θ − tan²θ = 1 | cosec²θ − cot²θ = 1
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান:</strong> tanA = 4/3 হলে sinA এবং cosA এর মান নির্ণয় করো।
+        <div class="step">tanA = লম্ব / ভূমি = 4 / 3 → লম্ব = 4, ভূমি = 3
+পিথাগোরাস অনুযায়ী অতিভুজ = √(4² + 3²) = √(16 + 9) = √25 = 5
+• sinA = লম্ব / অতিভুজ = 4/5
+• cosA = ভূমি / অতিভুজ = 3/5।</div>
+      </div>
+    </section>
+
+    <!-- Ch 10 -->
+    <section class="chapter" id="ch10">
+      <span class="ch-badge">অধ্যায় ১০</span>
+      <h2>দূরত্ব ও উচ্চতা</h2>
+      <div class="box shortcut">
+        <strong>💡 দেখেই উত্তর বলার শর্টকাট:</strong><br>
+        • কোণ <strong>45°</strong> হলে: উচ্চতা = ভূমি (ছায়া)<br>
+        • কোণ <strong>30°</strong> হলে: ছায়া (ভূমি) = উচ্চতা × √3<br>
+        • কোণ <strong>60°</strong> হলে: উচ্চতা = ছায়া (ভূমি) × √3
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান:</strong> একটি মিনারের পাদদেশ থেকে 20m দূরে ভূতলে একটি বিন্দুতে শীর্ষের উন্নতি কোণ 45° হলে মিনারের উচ্চতা কত?
+        <div class="step">tan45° = উচ্চতা / ভূমি → 1 = h / 20 → h = 20 মিটার।</div>
+      </div>
+    </section>
+
+    <!-- Ch 13 -->
+    <section class="chapter" id="ch13">
+      <span class="ch-badge">অধ্যায় ১৩</span>
+      <h2>সসীম ধারা (সমান্তর ও গুণোত্তর)</h2>
+      <div class="box formula">
+        <strong>সমান্তর ধারার সূত্র (পার্থক্য d সমান):</strong>
+        <ul>
+          <li>n-তম পদ = <strong>a + (n − 1)d</strong></li>
+          <li>n পদের সমষ্টি, Sₙ = <strong>(n/2) [2a + (n − 1)d]</strong></li>
+          <li>১ + ২ + ৩ + ... + n = <strong>n(n + 1) / 2</strong></li>
+        </ul>
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান:</strong> 5 + 8 + 11 + 14 + ... ধারাটির ১০ম পদ কত?
+        <div class="step">১ম পদ a = 5, সাধারণ অন্তর d = 8 − 5 = 3, n = 10
+১০ম পদ = a + (10 − 1)d = 5 + 9 × 3 = 5 + 27 = 32।</div>
+      </div>
+    </section>
+
+    <!-- Ch 16 -->
+    <section class="chapter" id="ch16">
+      <span class="ch-badge">অধ্যায় ১৬</span>
+      <h2>পরিমিতি (সকল ক্ষেত্রফল ও আয়তন)</h2>
+      <div class="box formula">
+        <ul>
+          <li>আয়তক্ষেত্র: ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ | পরিসীমা = 2(দৈর্ঘ্য + প্রস্থ)</li>
+          <li>বর্গক্ষেত্র: ক্ষেত্রফল = a² | পরিসীমা = 4a | কর্ণ = √2 · a</li>
+          <li>ত্রিভুজ: ক্ষেত্রফল = ½ × ভূমি × উচ্চতা</li>
+          <li>সমবাহু ত্রিভুজ: ক্ষেত্রফল = (√3 / 4) a²</li>
+          <li>বৃত্ত: ক্ষেত্রফল = πr² | পরিধি = 2πr (π ≈ 3.1416)</li>
+          <li>সিলিন্ডার (বেলন): আয়তন = πr²h</li>
+        </ul>
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান:</strong> একটি বৃত্তের ব্যাসার্ধ 7 cm হলে এর পরিধি ও ক্ষেত্রফল কত?
+        <div class="step">• পরিধি = 2πr = 2 × (22/7) × 7 = 44 cm
+• ক্ষেত্রফল = πr² = (22/7) × 7 × 7 = 154 cm²।</div>
+      </div>
+    </section>
+
+    <!-- Ch 17 -->
+    <section class="chapter" id="ch17">
+      <span class="ch-badge">অধ্যায় ১৭</span>
+      <h2>পরিসংখ্যান (গড়, মধ্যক ও প্রচুরক)</h2>
+      <div class="box formula">
+        <ul>
+          <li>গড় (x̄) = সকল সংখ্যার যোগফল ÷ মোট সংখ্যা (n)</li>
+          <li>সংক্ষিপ্ত পদ্ধতিতে গড়: <strong>x̄ = a + (Σfᵢuᵢ / n) × h</strong></li>
+          <li>মধ্যক = <strong>L + (n/2 − Fᶜ) × (h / fₘ)</strong></li>
+          <li>প্রচুরক = <strong>L + {f₁ / (f₁ + f₂)} × h</strong></li>
+        </ul>
+      </div>
+      <div class="box solved">
+        <strong>✅ সমাধান:</strong> উপাত্ত: 12, 15, 18, 15, 20, 15, 25 — এর গড়, মধ্যক ও প্রচুরক নির্ণয় করো।
+        <div class="step">• সাজানো ক্রম: 12, 15, 15, 15, 18, 20, 25 (মোট n = 7টি)
+• প্রচুরক: 15 (সবচেয়ে বেশি ৩ বার আছে)
+• মধ্যক: মাঝের (৪র্থ) সংখ্যা = 15
+• গড়: (12+15+15+15+18+20+25) ÷ 7 = 120 ÷ 7 ≈ 17.14।</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

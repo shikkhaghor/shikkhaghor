@@ -2,9 +2,9 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f766e" />
-  <title>শিক্ষাঘর v2 (ঠিক করা ভার্সন) — সম্পূর্ণ অ্যাপ</title>
+  <title>শিক্ষাঘর — সম্পূর্ণ অ্যাপ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -100,6 +100,24 @@
     .empty-state { text-align: center; padding: 34px 16px; color: var(--text-muted); }
     .empty-state .ico { font-size: 40px; margin-bottom: 8px; display: block; }
   </style>
+<style>
+:root{--bg:#f7f9fc;--surface:#fff;--surface-alt:#eef2fb;--text:#14213d;--text-muted:#4a5878;--muted:#4a5878;--primary:#1f45a8;--primary-dark:#183684;--primary-light:#e4ebfb;--border:#cbd8ee;--radius:10px;--shadow:none}
+body{background:var(--bg) repeating-linear-gradient(transparent 0 31px,rgba(31,69,168,.09) 31px 32px);font-size:16.5px}
+.topbar,header{background:var(--surface)!important;color:var(--text)!important;border-bottom:3px double #d6455d;box-shadow:none!important}
+.brand-icon,.streak-pill,.back-home{background:var(--primary-light)!important;color:var(--primary)!important;border-color:var(--border)!important}
+.hero-card,a[href="math.html"]{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border);border-left:5px solid #d6455d}
+.hero-card h2{font-size:25px;line-height:1.35}
+.stat-box{background:var(--surface-alt)}
+.subject-card{border-bottom:4px solid var(--primary);box-shadow:none;min-height:126px}
+.card,.chapter{box-shadow:none}
+.chapter h2,th{color:var(--text)}
+.box strong{color:inherit}
+.shortcut{background:#fff3a8;border-color:#d6a900;color:#14213d}
+:focus-visible{outline:3px solid #d6455d;outline-offset:2px}
+@media(prefers-color-scheme:dark){:root{--bg:#101728;--surface:#18223a;--surface-alt:#212d4a;--text:#eaf0ff;--text-muted:#b4c0de;--muted:#b4c0de;--primary:#8fb0ff;--primary-dark:#c3d4ff;--primary-light:#253459;--border:#34456c}
+.box,.tip-banner,.note-box{background:var(--surface-alt)!important;color:var(--text)!important}
+.btn-primary,.btn-primary *{color:#101728!important}}
+</style>
 </head>
 <body>
 
@@ -415,7 +433,7 @@
             summary: 'লিটমাস ও pH স্কেল চেনার সহজ উপায়।',
             notes: ['pH = 7 নিরপেক্ষ। pH < 7 এসিড। pH > 7 ক্ষারক।'],
             shortcuts: ['**এসিড = অনিলা** (অম্ল → নীল লিটমাসকে লাল করে)।'],
-            formulas: [{ title: 'নিরপেক্ষ পানি', expr: 'pH = 7', desc: 'কম এসিড, বেশি ক্ষার।' }],
+            formulas: [{ title: 'নিরপেক্ষ পানি', expr: 'pH = 7', desc: '৭-এর কম হলে এসিড, ৭-এর বেশি হলে ক্ষার।' }],
             examples: [{ q: 'লেবুর রসের pH 3 হলে এটি কী?', step: '3 < 7 → অম্লীয় (এসিড)।' }],
             quiz: [{ q: 'বিশুদ্ধ পানির pH কত?', opts: ['0', '5', '7', '14'], ans: 2, exp: 'নিরপেক্ষ তাই pH = 7।' }]
           }
@@ -751,6 +769,10 @@
       }
     ];
 
+    const MATH=SUBJECTS.find(x=>x.id==='math');
+MATH.chapters.push(...[{"id": "math-2", "num": "২", "title": "সেট ও ফাংশন", "summary": "সেট হলো জিনিসের ঝুড়ি, ফাংশন হলো মেশিন।", "notes": ["ফাংশন: একটি মান দিলে ঠিক একটি উত্তর বের হয়।"], "shortcuts": ["f(2) মানে যেখানে x আছে সেখানে **2 বসাও**।"], "formulas": [{"title": "উপসেট সংখ্যা", "expr": "2ⁿ", "desc": "n = উপাদান সংখ্যা"}], "examples": [{"q": "f(x)=2x+3 হলে f(2)=?", "step": "2×2+3 = 7"}], "quiz": [{"q": "{a,b,c} এর উপসেট কয়টি?", "opts": ["3", "6", "8", "9"], "ans": 2, "exp": "2³ = 8"}]}, {"id": "math-5", "num": "৫", "title": "এক চলকবিশিষ্ট সমীকরণ", "summary": "x এর মান খোঁজা।", "notes": ["সমীকরণের দুই পাশে একই কাজ করলে সমতা ঠিক থাকে।"], "shortcuts": ["পাশ বদলালে **+ হয় −**, **গুণ হয় ভাগ**।", "MCQ-তে অপশন বসিয়ে মিলিয়ে দেখো।"], "formulas": [{"title": "দ্বিঘাত সূত্র", "expr": "x = [−b ± √(b² − 4ac)] / 2a", "desc": "ax² + bx + c = 0"}], "examples": [{"q": "x² − 5x + 6 = 0", "step": "(x−2)(x−3)=0, তাই x = 2 বা 3"}], "quiz": [{"q": "3x + 5 = 20 হলে x = ?", "opts": ["3", "5", "7", "15"], "ans": 1, "exp": "3x=15, x=5"}]}, {"id": "math-6", "num": "৬", "title": "রেখা, কোণ ও ত্রিভুজ", "summary": "ত্রিভুজের তিন কোণ মিলে ১৮০°।", "notes": ["সরল কোণ ১৮০°, সমকোণ ৯০°।"], "shortcuts": ["বহিঃস্থ কোণ = **বিপরীত দুই অন্তঃস্থ কোণের যোগফল**।"], "formulas": [{"title": "পিথাগোরাস", "expr": "অতিভুজ² = লম্ব² + ভূমি²", "desc": "শুধু সমকোণী ত্রিভুজে"}], "examples": [{"q": "লম্ব 3, ভূমি 4 হলে অতিভুজ?", "step": "√(9+16) = 5"}], "quiz": [{"q": "দুই কোণ ৫০° ও ৬০° হলে তৃতীয়টি?", "opts": ["৬০°", "৭০°", "৮০°", "১১০°"], "ans": 1, "exp": "১৮০−১১০ = ৭০°"}]}, {"id": "math-7", "num": "৭", "title": "ব্যবহারিক জ্যামিতি", "summary": "স্কেল ও কম্পাস দিয়ে আঁকা।", "notes": ["আগে খসড়া চিত্র আঁকো, তারপর মাপ বসাও। অঙ্কনের দাগ মুছবে না।"], "shortcuts": ["যেকোনো **দুই বাহুর যোগফল > তৃতীয় বাহু**, না হলে ত্রিভুজ হবে না।"], "formulas": [{"title": "চতুর্ভুজ আঁকতে", "expr": "৫টি স্বতন্ত্র উপাত্ত", "desc": "বাহু, কোণ বা কর্ণ"}], "examples": [{"q": "3, 4, 5 দিয়ে ত্রিভুজ হবে?", "step": "3+4 > 5, তাই হবে"}], "quiz": [{"q": "কোনটিতে ত্রিভুজ হবে না?", "opts": ["3,4,5", "2,3,6", "5,5,5", "4,5,6"], "ans": 1, "exp": "2+3 < 6"}]}, {"id": "math-11", "num": "১১", "title": "বীজগাণিতিক অনুপাত ও সমানুপাত", "summary": "ভাগাভাগির অঙ্ক।", "notes": ["a:b = c:d হলে ad = bc।"], "shortcuts": ["যোজন-বিয়োজন: a/b = c/d হলে **(a+b)/(a−b) = (c+d)/(c−d)**।"], "formulas": [{"title": "মধ্য সমানুপাতী", "expr": "b² = ac", "desc": "a, b, c ক্রমিক সমানুপাতী হলে"}], "examples": [{"q": "৫০ টাকা 2:3 অনুপাতে ভাগ করো", "step": "মোট ভাগ 5, এক ভাগ 10। তাই 20 ও 30"}], "quiz": [{"q": "(x+1)/(x−1) = 3 হলে x = ?", "opts": ["1", "2", "3", "4"], "ans": 1, "exp": "x+1 = 3x−3, x = 2"}]}, {"id": "math-14", "num": "১৪", "title": "অনুপাত, সদৃশতা ও প্রতিসমতা", "summary": "একই আকৃতি, ভিন্ন মাপ।", "notes": ["সদৃশ ত্রিভুজের কোণ সমান, বাহুগুলো সমানুপাতিক।"], "shortcuts": ["ক্ষেত্রফলের অনুপাত = **বাহুর অনুপাতের বর্গ**।"], "formulas": [{"title": "প্রতিসাম্য রেখা", "expr": "বর্গ ৪, সমবাহু ত্রিভুজ ৩", "desc": "বৃত্তের অসংখ্য"}], "examples": [{"q": "বাহু 2:3 হলে ক্ষেত্রফল?", "step": "4:9"}], "quiz": [{"q": "বর্গের প্রতিসাম্য রেখা কয়টি?", "opts": ["1", "2", "4", "8"], "ans": 2, "exp": "২টি কর্ণ ও ২টি মধ্যরেখা"}]}, {"id": "math-15", "num": "১৫", "title": "ক্ষেত্রফল সম্পর্কিত উপপাদ্য", "summary": "একই ভূমি, একই উচ্চতা।", "notes": ["একই ভূমি ও একই সমান্তরাল রেখাযুগলের মধ্যের সামান্তরিকগুলোর ক্ষেত্রফল সমান।"], "shortcuts": ["ঐ শর্তে **ত্রিভুজ = সামান্তরিকের অর্ধেক**।"], "formulas": [{"title": "ত্রিভুজ", "expr": "½ × ভূমি × উচ্চতা", "desc": "সামান্তরিক = ভূমি × উচ্চতা"}, {"title": "ট্রাপিজিয়াম", "expr": "½ (a + b) h", "desc": "a, b সমান্তরাল বাহু"}], "examples": [{"q": "ভূমি 8, উচ্চতা 5 হলে ত্রিভুজ?", "step": "½×8×5 = 20"}], "quiz": [{"q": "সামান্তরিক 40 হলে ঐ শর্তে ত্রিভুজ?", "opts": ["10", "20", "40", "80"], "ans": 1, "exp": "অর্ধেক = 20"}]}]);
+const bn=n=>+String(n).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+MATH.chapters.sort((a,b)=>bn(a.num)-bn(b.num));
     const STATE_KEY = 'shikkhaghor_v7';
     let state = JSON.parse(localStorage.getItem(STATE_KEY) || 'null') || { score: 0, answered: 0, correct: 0, bookmarks: [] };
     function saveState() {
@@ -960,5 +982,6 @@
 
     goHome();
   </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>শিক্ষাঘর — নবম-দশম শ্রেণি (সম্পূর্ণ শর্টকাট গাইড)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f6; --surface: #ffffff; --surface-alt: #eef5f4;
+      --text: #132a27; --text-muted: #526a66;
+      --primary: #0f766e; --primary-dark: #115e59; --primary-light: #ccfbf1;
+      --accent: #d97706; --accent-light: #fef3c7;
+      --purple: #6d28d9; --purple-bg: #f3e8ff;
+      --blue: #1d4ed8; --blue-bg: #dbeafe;
+      --success: #15803d; --success-bg: #dcfce7;
+      --danger: #b91c1c; --danger-bg: #fee2e2;
+      --border: #d7e3e1; --radius: 16px;
+      --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 84px; }
+    .topbar { position: sticky; top: 0; z-index: 50; background: linear-gradient(135deg, var(--primary) 0%, #0d9488 100%); color: #fff; padding: 13px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+    .topbar-inner { max-width: 740px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-icon { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,0.22); display: grid; place-items: center; font-size: 20px; font-weight: 700; }
+    .brand h1 { font-size: 19px; line-height: 1.15; font-weight: 700; }
+    .brand p { font-size: 12px; opacity: 0.92; }
+    .streak-pill { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28); padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .container { max-width: 740px; margin: 0 auto; padding: 16px; }
+    .search-box { position: relative; margin-bottom: 14px; }
+    .search-box input { width: 100%; padding: 12px 16px 12px 42px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); font-family: inherit; font-size: 15px; color: var(--text); outline: none; box-shadow: var(--shadow); }
+    .search-box input:focus { border-color: var(--primary); }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 17px; color: var(--text-muted); }
+    .hero-card { background: linear-gradient(135deg, #134e4a 0%, #0f766e 100%); color: #fff; border-radius: var(--radius); padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .hero-card h2 { font-size: 19px; margin-bottom: 4px; }
+    .hero-card p { font-size: 14px; opacity: 0.92; margin-bottom: 14px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-box { background: rgba(255,255,255,0.14); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .stat-box .num { font-size: 20px; font-weight: 700; display: block; line-height: 1.2; }
+    .stat-box .lbl { font-size: 12px; opacity: 0.92; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 10px; }
+    .section-head h3 { font-size: 17px; font-weight: 700; }
+    .badge { font-size: 12px; background: var(--primary-light); color: var(--primary-dark); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+    .subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 560px) { .subject-grid { grid-template-columns: repeat(3, 1fr); } }
+    .subject-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 12px; cursor: pointer; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; box-shadow: 0 2px 6px rgba(0,0,0,0.03); display: flex; flex-direction: column; gap: 5px; }
+    .subject-card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow); }
+    .subject-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; margin-bottom: 3px; }
+    .subject-card h4 { font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+    .subject-card .meta { font-size: 12px; color: var(--text-muted); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 7px 13px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 12px; border: none; font-family: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-sm { padding: 7px 12px; font-size: 13.5px; border-radius: 10px; }
+    .chapter-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .chapter-item:hover { border-color: var(--primary); }
+    .chapter-num { width: 34px; height: 34px; border-radius: 10px; background: var(--surface-alt); color: var(--primary-dark); font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
+    .chapter-info { flex: 1; }
+    .chapter-info h4 { font-size: 15.5px; font-weight: 700; }
+    .chapter-info p { font-size: 13px; color: var(--text-muted); }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--surface-alt); padding: 4px; border-radius: 13px; margin-bottom: 14px; }
+    .tab-btn { border: none; background: transparent; padding: 8px 4px; border-radius: 9px; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-muted); cursor: pointer; line-height: 1.25; }
+    .tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .note-box h4 { font-size: 16px; color: var(--primary-dark); margin-bottom: 8px; }
+    .note-box ul { padding-left: 20px; }
+    .note-box li { font-size: 15px; margin-bottom: 7px; }
+    .shortcut-box { background: var(--purple-bg); border-left: 4px solid var(--purple); border-radius: 12px; padding: 13px 14px; margin-bottom: 10px; }
+    .shortcut-box .s-label { font-size: 12.5px; font-weight: 700; color: var(--purple); margin-bottom: 3px; }
+    .shortcut-box .s-text { font-size: 15px; color: #2e1065; font-weight: 500; }
+    .formula-box { background: var(--accent-light); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+    .formula-box .f-title { font-size: 13.5px; font-weight: 700; color: #92400e; }
+    .formula-box .f-expr { font-size: 17px; font-weight: 700; color: #1c1917; margin: 2px 0; }
+    .formula-box .f-desc { font-size: 13.5px; color: #57534e; }
+    .example-box { background: var(--blue-bg); border-left: 4px solid var(--blue); border-radius: 12px; padding: 13px 14px; margin-bottom: 10px; }
+    .example-box .e-q { font-size: 15px; font-weight: 700; color: #1e3a8a; margin-bottom: 6px; }
+    .example-box .e-step { font-size: 14.5px; color: #1e293b; white-space: pre-line; }
+    .quiz-progress { height: 8px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .quiz-progress-bar { height: 100%; background: var(--primary); transition: width 0.25s; }
+    .quiz-q { font-size: 16.5px; font-weight: 700; margin-bottom: 14px; }
+    .quiz-opt { width: 100%; text-align: left; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 13px; margin-bottom: 9px; font-family: inherit; font-size: 15px; color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-alt); }
+    .quiz-opt.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; font-weight: 600; }
+    .quiz-opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+    .opt-key { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-alt); display: grid; place-items: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .quiz-exp { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--surface-alt); border-left: 4px solid var(--primary); font-size: 14.5px; }
+    .bookmark-btn { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .bookmark-btn.saved { background: var(--accent-light); border-color: var(--accent); color: #92400e; }
+    .tip-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: var(--radius); padding: 13px 15px; font-size: 13.5px; margin-top: 14px; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px 10px; z-index: 60; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+    .nav-item { border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; cursor: pointer; border-radius: 10px; }
+    .nav-item span.ico { font-size: 19px; line-height: 1.2; }
+    .nav-item.active { color: var(--primary); background: var(--surface-alt); }
+    .empty-state { text-align: center; padding: 34px 16px; color: var(--text-muted); }
+    .empty-state .ico { font-size: 40px; margin-bottom: 8px; display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-icon">শি</div>
+        <div>
+          <h1>শিক্ষাঘর</h1>
+          <p>নবম-দশম শ্রেণি • বিজ্ঞান • কমার্স • আর্টস</p>
+        </div>
+      </div>
+      <div class="streak-pill">🔥 <span id="topScore">0</span> পয়েন্ট</div>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-nav="home" onclick="goHome()"><span class="ico">🏠</span><span>হোম</span></button>
+    <button class="nav-item" data-nav="subjects" onclick="goSubjects()"><span class="ico">📚</span><span>বিষয়সমূহ</span></button>
+    <button class="nav-item" data-nav="quickquiz" onclick="startQuickQuiz()"><span class="ico">✍️</span><span>কুইজ</span></button>
+    <button class="nav-item" data-nav="board" onclick="goBoardQA()"><span class="ico">🎯</span><span>বোর্ড প্রশ্ন</span></button>
+    <button class="nav-item" data-nav="bookmarks" onclick="goBookmarks()"><span class="ico">🔖</span><span>সংরক্ষিত</span></button>
+  </nav>
+
+  <script>
+    const SUBJECTS = [
+      {
+        id: 'math', name: 'সাধারণ গণিত', icon: '📐', bg: '#e0f2fe', color: '#0369a1',
+        chapters: [
+          {
+            id: 'math-1', num: '১', title: 'বাস্তব সংখ্যা ও সেট',
+            summary: 'মূলদ-অমূলদ চেনার শর্টকাট ও সেটের সূত্র।',
+            notes: [
+              'মূলদ সংখ্যা: যে সংখ্যাকে ভগ্নাংশ (p/q) আকারে লেখা যায় (যেমন: 2, 0.5, 3/4, √4=2)।',
+              'অমূলদ সংখ্যা: রুটের ভেতর পূর্ণবর্গ নয় এমন সংখ্যা (যেমন √2, √3, √5) এবং π।',
+              'সংযোগ সেট (∪): দুই সেটের সব উপাদান একবার করে নিয়ে গঠিত।',
+              'ছেদ সেট (∩): কেবল দুই সেটের কমন উপাদান নিয়ে গঠিত।'
+            ],
+            shortcuts: [
+              'রুট শর্টকাট: "√" চিহ্নের ভেতর জোড় বর্গমূল না থাকলে সেটি **অমূলদ**। আর √4=2, √9=3 বের হলে **মূলদ**।',
+              'কাপ শর্টকাট: **∪** মানে সব ঢেলে নাও, **∩** মানে শুধু কমন জিনিস নাও।'
+            ],
+            formulas: [
+              { title: 'পাওয়ার সেটের উপাদান', expr: 'n(P(A)) = 2ⁿ', desc: 'n হলো A সেটের উপাদান সংখ্যা।' },
+              { title: 'সংযোগ সেট', expr: 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)', desc: 'সসীম সেটের ক্ষেত্রে।' }
+            ],
+            examples: [
+              { q: 'A = {1, 2, 3} হলে P(A)-এর উপাদান সংখ্যা কত?', step: 'n = 3 → 2³ = 8টি।' }
+            ],
+            quiz: [
+              { q: 'নিচের কোনটি অমূলদ সংখ্যা?', opts: ['√4', '√2', '0.25', '3/7'], ans: 1, exp: '√2-এর পূর্ণ বর্গমূল হয় না।' },
+              { q: 'A = {a, b, c, d} হলে P(A)-এর উপাদান সংখ্যা কত?', opts: ['8', '12', '16', '20'], ans: 2, exp: '2⁴ = 16টি।' }
+            ]
+          },
+          {
+            id: 'math-3', num: '৩', title: 'বীজগাণিতিক রাশি',
+            summary: 'বর্গ-ঘনের মান নির্ণয়ের সুপার শর্টকাট।',
+            notes: ['মান নির্ণয়ের অঙ্কে অনুসিদ্ধান্ত সবচেয়ে বেশি কাজে লাগে।', 'x + 1/x = k দেওয়া থাকলে নিচের শর্টকাট ব্যবহার করো।'],
+            shortcuts: [
+              'x + 1/x = k হলে → x² + 1/x² = **k² − 2**',
+              'x − 1/x = k হলে → x² + 1/x² = **k² + 2**',
+              'x + 1/x = k হলে → x³ + 1/x³ = **k³ − 3k**'
+            ],
+            formulas: [
+              { title: 'বর্গের সূত্র', expr: '(a + b)² = a² + 2ab + b²', desc: 'বিয়োগে: a² - 2ab + b²' },
+              { title: 'ঘনের অনুসিদ্ধান্ত', expr: 'a³ + b³ = (a + b)³ − 3ab(a + b)', desc: 'মান নির্ণয়ে জরুরি।' }
+            ],
+            examples: [
+              { q: 'x + 1/x = 4 হলে x² + 1/x² = ?', step: 'k² − 2 = 4² − 2 = 16 − 2 = 14।' }
+            ],
+            quiz: [
+              { q: 'x + 1/x = 3 হলে x² + 1/x² = ?', opts: ['5', '7', '9', '11'], ans: 1, exp: '3² - 2 = 7।' },
+              { q: 'x − 1/x = 2 হলে x² + 1/x² = ?', opts: ['2', '4', '6', '8'], ans: 2, exp: '2² + 2 = 6।' }
+            ]
+          },
+          {
+            id: 'math-4', num: '৪', title: 'সূচক ও লগারিদম',
+            summary: 'পাওয়ার ও লগ-এর সহজ নিয়ম।',
+            notes: ['যে কোনো সংখ্যার পাওয়ার শূন্য হলে মান ১ হয় (a⁰ = 1)।', 'গুণ থাকলে পাওয়ার যোগ হয়, ভাগ থাকলে বিয়োগ হয়।'],
+            shortcuts: ['logₐ(a) = **1** এবং logₐ(1) = **0** — এই দুইটা মুখস্থ রাখলেই অনেক MCQ হবে!'],
+            formulas: [
+              { title: 'গুণের সূচক', expr: 'aᵐ × aⁿ = aᵐ⁺ⁿ', desc: 'ভিত্তি এক হলে পাওয়ার যোগ।' },
+              { title: 'ভাগের সূচক', expr: 'aᵐ ÷ aⁿ = aᵐ⁻ⁿ', desc: 'ভিত্তি এক হলে পাওয়ার বিয়োগ।' }
+            ],
+            examples: [
+              { q: '2³ × 2² এর মান কত?', step: '2³⁺² = 2⁵ = 32।' }
+            ],
+            quiz: [
+              { q: '5⁰ এর মান কত?', opts: ['0', '1', '5', 'অসংজ্ঞায়িত'], ans: 1, exp: 'যে কোনো অশূন্য সংখ্যার পাওয়ার 0 হলে মান 1।' },
+              { q: 'log₁₀(10) এর মান কত?', opts: ['0', '1', '10', '100'], ans: 1, exp: 'ভিত্তি ও সংখ্যা সমান হলে লগের মান 1 হয়।' }
+            ]
+          },
+          {
+            id: 'math-9', num: '৯', title: 'ত্রিকোণমিতি',
+            summary: 'সাইন-কস-ট্যান মনে রাখার মজার কবিতা।',
+            notes: ['সমকোণের বিপরীত বাহু হলো অতিভুজ।', 'sin ও cosec উল্টো; cos ও sec উল্টো; tan ও cot উল্টো।'],
+            shortcuts: ['• **সাগরে লবণ অতি** → sin = লম্ব/অতিভুজ\n• **কবরে ভূত অতি** → cos = ভূমি/অতিভুজ\n• **টেরা লম্বা ভূত** → tan = লম্ব/ভূমি'],
+            formulas: [
+              { title: 'মূল অভেদ ১', expr: 'sin²θ + cos²θ = 1', desc: 'সবচেয়ে গুরুত্বপূর্ণ।' },
+              { title: 'মূল অভেদ ২', expr: 'sec²θ − tan²θ = 1', desc: '1 + tan²θ = sec²θ' }
+            ],
+            examples: [
+              { q: 'sinθ = 3/5 হলে cosecθ = ?', step: 'sin ও cosec উল্টো → 5/3।' }
+            ],
+            quiz: [
+              { q: 'sin 30° এর মান কত?', opts: ['0', '1/2', '√3/2', '1'], ans: 1, exp: 'sin 30° = 1/2।' },
+              { q: 'tanθ = ?', opts: ['লম্ব/অতিভুজ', 'ভূমি/অতিভুজ', 'লম্ব/ভূমি', 'ভূমি/লম্ব'], ans: 2, exp: 'টেরা লম্বা ভূত → লম্ব/ভূমি।' }
+            ]
+          },
+          {
+            id: 'math-13', num: '১৩', title: 'সসীম ধারা (সমান্তর ও গুণোত্তর)',
+            summary: 'পদ সংখ্যা ও সমষ্টি বের করার শর্টকাট।',
+            notes: ['পার্থক্য (d) সমান হলে সমান্তর ধারা; অনুপাত (r) সমান হলে গুণোত্তর ধারা।'],
+            shortcuts: ['সমান্তর ধারার **n-তম পদ** = প্রথম পদ + (n−1) × পার্থক্য।'],
+            formulas: [
+              { title: 'সমান্তর n-তম পদ', expr: 'a + (n − 1)d', desc: 'a = ১ম পদ, d = সাধারণ অন্তর।' },
+              { title: '১ থেকে n পর্যন্ত যোগফল', expr: 'n(n + 1) / 2', desc: 'স্বাভাবিক সংখ্যার সমষ্টি।' }
+            ],
+            examples: [
+              { q: '১ থেকে ১০ পর্যন্ত সংখ্যার যোগফল কত?', step: '10 × (10+1) / 2 = 10 × 11 / 2 = 55।' }
+            ],
+            quiz: [
+              { q: '১ + ২ + ৩ + ... + ২০ = ?', opts: ['190', '200', '210', '220'], ans: 2, exp: '20 × 21 / 2 = 210।' }
+            ]
+          },
+          {
+            id: 'math-16', num: '১৬', title: 'পরিমিতি (ক্ষেত্রফল ও আয়তন)',
+            summary: 'আয়তক্ষেত্র, বর্গ, ত্রিভুজ ও বৃত্তের সূত্র।',
+            notes: ['পরিসীমা মানে চারপাশের মোট দৈর্ঘ্য। ক্ষেত্রফল মানে ভেতরের জায়গা।'],
+            shortcuts: ['বৃত্তের ব্যাসার্ধ r দ্বিগুণ হলে ক্ষেত্রফল **৪ গুণ** (2²=4) হয়!'],
+            formulas: [
+              { title: 'বৃত্তের ক্ষেত্রফল', expr: 'πr²', desc: 'পরিধি = 2πr।' },
+              { title: 'সমবাহু ত্রিভুজের ক্ষেত্রফল', expr: '(√3 / 4) a²', desc: 'a = বাহুর দৈর্ঘ্য।' }
+            ],
+            examples: [
+              { q: 'বর্গক্ষেত্রের এক বাহু 5m হলে ক্ষেত্রফল ও পরিসীমা কত?', step: 'ক্ষেত্রফল = 5² = 25 m²\nপরিসীমা = 4 × 5 = 20 m।' }
+            ],
+            quiz: [
+              { q: 'বৃত্তের পরিধির সূত্র কোনটি?', opts: ['πr²', '2πr', 'πd²', '4πr'], ans: 1, exp: 'বৃত্তের পরিধি = 2πr।' }
+            ]
+          },
+          {
+            id: 'math-17', num: '১৭', title: 'পরিসংখ্যান (গড়, মধ্যক, প্রচুরক)',
+            summary: 'এক নজরে গড় ও প্রচুরক চেনার উপায়।',
+            notes: ['যে সংখ্যাটি সবচেয়ে বেশি বার থাকে, সেটিই **প্রচুরক**।', 'মানের ক্রম অনুসারে সাজিয়ে মাঝের সংখ্যাটিই **মধ্যক**।'],
+            shortcuts: ['গড় = সব সংখ্যার যোগফল ÷ মোট কয়টি সংখ্যা আছে।'],
+            formulas: [
+              { title: 'গাণিতিক গড়', expr: 'x̄ = Σx / n', desc: 'যোগফলকে সংখ্যা দিয়ে ভাগ।' }
+            ],
+            examples: [
+              { q: '2, 5, 5, 7, 9-এর প্রচুরক কত?', step: '5 সংখ্যাটি সবচেয়ে বেশি (২ বার) আছে, তাই প্রচুরক 5।' }
+            ],
+            quiz: [
+              { q: '3, 7, 7, 9, 10-এর প্রচুরক কোনটি?', opts: ['3', '7', '9', '10'], ans: 1, exp: '7 সবচেয়ে বেশি বার আছে।' }
+            ]
+          }
+          ,
+          {
+            id: 'math-10', num: '১০', title: 'দূরত্ব ও উচ্চতা',
+            summary: 'উন্নতি কোণ ও অবনতি কোণের সহজ শর্টকাট।',
+            notes: ['ভূমির উপরের বিন্দুর সাথে কোণ = **উন্নতি কোণ**।', 'ভূমির নিচের বিন্দুর সাথে কোণ = **অবনতি কোণ**।'],
+            shortcuts: ['• **30°** কোণে: ভূমি > উচ্চতা (√3 গুণ বড়)
+• **45°** কোণে: **উচ্চতা = ভূমি** (সবসময় সমান!)
+• **60°** কোণে: উচ্চতা > ভূমি (√3 গুণ বড়)'],
+            formulas: [{ title: 'প্রধান সূত্র', expr: 'tanθ = উচ্চতা / ভূমি', desc: '৯০% অঙ্কেই tanθ লাগে।' }],
+            examples: [{ q: 'একটি খুঁটির ছায়া ও উচ্চতা সমান হলে উন্নতি কোণ কত?', step: 'উচ্চতা = ভূমি হলে tanθ = 1 → θ = 45°।' }],
+            quiz: [{ q: 'একটি গাছের উচ্চতা ও ছায়ার দৈর্ঘ্য সমান হলে উন্নতি কোণ কত?', opts: ['30°', '45°', '60°', '90°'], ans: 1, exp: 'সমান হলে সবসময় 45°।' }]
+          },
+          {
+            id: 'math-8', num: '৮', title: 'বৃত্ত (উপপাদ্য ও শর্টকাট)',
+            summary: 'কেন্দ্রস্থ কোণ ও বৃত্তস্থ কোণের সম্পর্ক।',
+            notes: ['বৃত্তের বৃহত্তম জ্যা হলো **ব্যাস**।', 'অর্ধবৃত্তস্থ কোণ সর্বদা **এক সমকোণ (৯০°)**।'],
+            shortcuts: ['কেন্দ্রস্থ কোণ সবসময় বৃত্তস্থ কোণের **দ্বিগুণ (২×)**!'],
+            formulas: [{ title: 'কোণের সম্পর্ক', expr: 'কেন্দ্রস্থ কোণ = 2 × বৃত্তস্থ কোণ', desc: 'একই চাপের ওপর দণ্ডায়মান।' }],
+            examples: [{ q: 'বৃত্তস্থ কোণ 40° হলে কেন্দ্রস্থ কোণ কত?', step: '2 × 40° = 80°।' }],
+            quiz: [{ q: 'অর্ধবৃত্তস্থ কোণের মান কত?', opts: ['60°', '90°', '120°', '180°'], ans: 1, exp: 'অর্ধবৃত্তস্থ কোণ সবসময় ৯০°।' }]
+          }
+          ,
+          {
+            id: 'math-12', num: '১২', title: 'সরল সহসমীকরণ',
+            summary: 'প্রতিস্থাপন ও অপনয়ন পদ্ধতির সহজ সমাধান।',
+            notes: ['দুটি চলক (x, y)-এর মান বের করতে দুটি সমীকরণ প্রয়োজন।'],
+            shortcuts: ['**শর্টকাট:** x + y = A এবং x − y = B হলে:
+• **x = (A + B) / 2**
+• **y = (A − B) / 2**'],
+            formulas: [{ title: 'সমাধান শর্টকাট', expr: 'x=(A+B)/2, y=(A−B)/2', desc: '৫ সেকেন্ডে উত্তর!' }],
+            examples: [{ q: 'x + y = 10 এবং x − y = 4 হলে x ও y কত?', step: 'x = (10+4)/2 = 7
+y = (10−4)/2 = 3।' }],
+            quiz: [{ q: 'x + y = 8 এবং x − y = 2 হলে x এর মান কত?', opts: ['3', '4', '5', '6'], ans: 2, exp: '(8+2)/2 = 5।' }]
+          }
+        ]
+      },
+      {
+        id: 'physics', name: 'পদার্থবিজ্ঞান', icon: '⚡', bg: '#fef3c7', color: '#b45309',
+        chapters: [
+          {
+            id: 'phy-2', num: '২', title: 'গতি (Motion)',
+            summary: 'বেগ, ত্বরণ ও কোন অঙ্কে কোন সূত্র বসবে।',
+            notes: ['স্থির অবস্থান থেকে শুরু করলে u = 0।', 'সমবেগে চললে ত্বরণ a = 0।'],
+            shortcuts: ['• **s** না থাকলে → **v = u + at**\n• **v** না থাকলে → **s = ut + ½at²**\n• **t** না থাকলে → **v² = u² + 2as**'],
+            formulas: [{ title: 'গতির ১ম সূত্র', expr: 'v = u + at', desc: 's না থাকলে।' }, { title: 'গতির ৩য় সূত্র', expr: 'v² = u² + 2as', desc: 't না থাকলে।' }],
+            examples: [{ q: 'u=0, a=2, t=5s হলে v=?', step: 'v = 0 + 2×5 = 10 m/s।' }],
+            quiz: [
+              { q: 'ত্বরণের SI একক কোনটি?', opts: ['m/s', 'm/s²', 'm·s', 'kg·m/s²'], ans: 1, exp: 'ত্বরণের একক m/s²।' },
+              { q: 'সমবেগে চলমান বস্তুর ত্বরণ কত?', opts: ['১', 'সর্বোচ্চ', 'শূন্য', 'ঋণাত্মক'], ans: 2, exp: 'বেগের পরিবর্তন না হলে a = 0।' }
+            ]
+          },
+          {
+            id: 'phy-3', num: '৩', title: 'বল (Force)',
+            summary: 'নিউটনের গতিসূত্র ও ভরবেগ।',
+            notes: ['বলের একক নিউটন (N)।', 'ভরবেগ p = mv।'],
+            shortcuts: ['F = ma মনে রাখো **"F = MA"** (বাবা = মা) দিয়ে!'],
+            formulas: [{ title: 'নিউটনের ২য় সূত্র', expr: 'F = ma', desc: 'বল = ভর × ত্বরণ।' }],
+            examples: [{ q: '10 kg ভরের বস্তুতে 3 m/s² ত্বরণে বল?', step: 'F = 10 × 3 = 30 N।' }],
+            quiz: [{ q: 'বলের SI একক কোনটি?', opts: ['জুল', 'ওয়াট', 'নিউটন', 'প্যাসকেল'], ans: 2, exp: 'বলের একক নিউটন (N)।' }]
+          },
+          {
+            id: 'phy-4', num: '৪', title: 'কাজ, ক্ষমতা ও শক্তি',
+            summary: 'গতিশক্তি, বিভবশক্তি ও ক্ষমতা।',
+            notes: ['কাজ ও শক্তির একক জুল (J)। ক্ষমতার একক ওয়াট (W)।'],
+            shortcuts: ['উচ্চতা (h) দেখলেই **mgh**, বেগ (v) দেখলেই **½mv²**!'],
+            formulas: [{ title: 'গতিশক্তি', expr: 'Eₖ = ½mv²', desc: 'বেগ দ্বিগুণ → শক্তি ৪ গুণ।' }, { title: 'বিভবশক্তি', expr: 'Eₚ = mgh', desc: 'g = 9.8 m/s²।' }],
+            examples: [{ q: '2 kg বস্তু 4 m/s বেগে চললে গতিশক্তি?', step: '½ × 2 × 4² = 16 জুল।' }],
+            quiz: [{ q: 'বেগ দ্বিগুণ করলে গতিশক্তি কত গুণ?', opts: ['২', '৩', '৪', 'অর্ধেক'], ans: 2, exp: '2² = 4 গুণ।' }]
+          },
+          {
+            id: 'phy-7', num: '৭', title: 'তরঙ্গ ও শব্দ',
+            summary: 'কম্পাঙ্ক, তরঙ্গদৈর্ঘ্য ও প্রতিধ্বনি।',
+            notes: ['মানুষের শ্রাব্যতার পাল্লা ২০ Hz থেকে ২০,০০০ Hz।', 'প্রতিধ্বনি শুনতে ন্যূনতম দূরত্ব প্রায় ১৬.৬ মিটার হতে হয়।'],
+            shortcuts: ['শব্দে **v = fλ** সূত্রটি সবচেয়ে বেশি আসে।'],
+            formulas: [{ title: 'তরঙ্গবেগ', expr: 'v = fλ', desc: 'f = কম্পাঙ্ক (Hz), λ = তরঙ্গদৈর্ঘ্য (m)।' }],
+            examples: [{ q: 'f = 50 Hz এবং λ = 2 m হলে v = ?', step: 'v = 50 × 2 = 100 m/s।' }],
+            quiz: [{ q: 'কম্পাঙ্কের একক কী?', opts: ['মিটার', 'সেকেন্ড', 'হার্টজ (Hz)', 'জুল'], ans: 2, exp: 'কম্পাঙ্কের একক হার্টজ (Hz)।' }]
+          },
+          {
+            id: 'phy-11', num: '১১', title: 'চল তড়িৎ (ওহমের সূত্র)',
+            summary: 'ভোল্টেজ, কারেন্ট, রোধ ও বিদ্যুৎ বিল।',
+            notes: ['কারেন্টের একক অ্যাম্পিয়ার (A), ভোল্টেজের একক ভোল্ট (V), রোধের একক ওহম (Ω)।'],
+            shortcuts: ['ওহমের সূত্র মনে রাখো **"V = IR"** (ভির)!'],
+            formulas: [{ title: 'ওহমের সূত্র', expr: 'V = IR', desc: 'I = V / R।' }, { title: 'তড়িৎ ক্ষমতা', expr: 'P = VI', desc: 'একক ওয়াট (W)।' }],
+            examples: [{ q: 'V = 12V ও R = 4Ω হলে কারেন্ট I = ?', step: 'I = V/R = 12/4 = 3 A।' }],
+            quiz: [{ q: 'রোধের SI একক কোনটি?', opts: ['ভোল্ট', 'অ্যাম্পিয়ার', 'ওহম (Ω)', 'ওয়াট'], ans: 2, exp: 'রোধের একক ওহম (Ω)।' }]
+          }
+          ,
+          {
+            id: 'phy-5', num: '৫', title: 'পদার্থের অবস্থা ও চাপ',
+            summary: 'চাপ, ঘনত্ব, প্যাসকেল ও আর্কিমিডিসের সূত্র।',
+            notes: ['একক ক্ষেত্রফলের ওপর লম্বভাবে প্রযুক্ত বলকে চাপ বলে (একক প্যাসকেল বা Pa)।', 'তরলের গভীরতা যত বাড়ে, চাপ তত বাড়ে (P = hρg)।'],
+            shortcuts: ['ক্ষেত্রফল (A) কম হলে চাপ **বেশি** হয় (যেমন ছুঁচের মুখ সরু)।'],
+            formulas: [{ title: 'চাপ', expr: 'P = F / A', desc: 'একক প্যাসকেল (Pa)।' }, { title: 'ঘনত্ব', expr: 'ρ = m / V', desc: 'পানির ঘনত্ব 1000 kg/m³।' }],
+            examples: [{ q: 'A = 2 m² ক্ষেত্রফলে F = 100 N বল প্রয়োগ করলে চাপ কত?', step: 'P = F / A = 100 / 2 = 50 Pa।' }],
+            quiz: [{ q: 'চাপের SI একক কোনটি?', opts: ['নিউটন', 'জুল', 'প্যাসকেল', 'ওয়াট'], ans: 2, exp: 'চাপের একক প্যাসকেল (Pa)।' }]
+          },
+          {
+            id: 'phy-6', num: '৬', title: 'বস্তুর ওপর তাপের প্রভাব',
+            summary: 'সেলসিয়াস-ফারেনহাইট-কেলভিন রূপান্তর।',
+            notes: ['পানির গলনাঙ্ক 0°C এবং স্ফুটনাঙ্ক 100°C।', 'তাপমাত্রার SI একক কেলভিন (K)।'],
+            shortcuts: ['**−40°** তাপমাত্রায় সেলসিয়াস ও ফারেনহাইট স্কেল **সমান** হয়!'],
+            formulas: [{ title: 'তাপমাত্রার সম্পর্ক', expr: 'C/5 = (F−32)/9 = (K−273)/5', desc: 'যেকোনো স্কেলে রূপান্তর।' }],
+            examples: [{ q: '27°C = কত কেলভিন?', step: 'K = 27 + 273 = 300 K।' }],
+            quiz: [{ q: 'কোন তাপমাত্রায় সেলসিয়াস ও ফারেনহাইট সমান?', opts: ['0°', '−40°', '40°', '100°'], ans: 1, exp: '−40°C = −40°F।' }]
+          },
+          {
+            id: 'phy-8', num: '৮', title: 'আলোর প্রতিফলন (দর্পণ)',
+            summary: 'সমতল, অবতল ও উত্তল দর্পণের ব্যবহার।',
+            notes: ['আপতন কোণ = প্রতিফলন কোণ (i = r)।', 'অবতল দর্পণ: দাঁতের ডাক্তার, টর্চলাইট, গাড়ির হেডলাইট।', 'উত্তল দর্পণ: গাড়ির লুকিং গ্লাস (বড় এলাকা ছোট করে দেখায়)।'],
+            shortcuts: ['সমতল দর্পণে **সর্বদা সোজা, সমান ও অবাস্তব** বিম্ব গঠিত হয়।'],
+            formulas: [{ title: 'ফোকাস দূরত্ব', expr: 'f = r / 2', desc: 'বক্রতার ব্যাসার্ধের অর্ধেক।' }],
+            examples: [{ q: 'বক্রতার ব্যাসার্ধ 20 cm হলে ফোকাস দূরত্ব কত?', step: 'f = 20 / 2 = 10 cm।' }],
+            quiz: [{ q: 'গাড়ির লুকিং গ্লাসে কোন দর্পণ ব্যবহৃত হয়?', opts: ['সমতল', 'অবতল', 'উত্তল', 'কোনোটি নয়'], ans: 2, exp: 'উত্তল দর্পণ পেছনের বড় এলাকা দেখায়।' }]
+          }
+          ,
+          {
+            id: 'phy-9', num: '৯', title: 'আলোর প্রতিসরণ ও লেন্স',
+            summary: 'উত্তল ও অবতল লেন্সের ক্ষমতা (ডায়াপ্টার)।',
+            notes: ['লেন্সের ক্ষমতার একক **ডায়াপ্টার (D)**।', 'ক্ষীণদৃষ্টি (Myopia) দূর করতে **অবতল** লেন্স লাগে, আর দীর্ঘদৃষ্টি (Hypermetropia) দূর করতে **উত্তল** লেন্স লাগে।'],
+            shortcuts: ['**P = 1 / f** (যেখানে f অবশ্যই **মিটারে** থাকতে হবে!)।'],
+            formulas: [{ title: 'লেন্সের ক্ষমতা', expr: 'P = 1 / f (মিটারে)', desc: 'একক ডায়াপ্টার (D)।' }],
+            examples: [{ q: 'ফোকাস দূরত্ব 0.5 m হলে লেন্সের ক্ষমতা কত?', step: 'P = 1 / 0.5 = +2 D।' }],
+            quiz: [{ q: 'লেন্সের ক্ষমতার একক কী?', opts: ['ওয়াট', 'ডায়াপ্টার (D)', 'নিউটন', 'জুল'], ans: 1, exp: 'একক ডায়াপ্টার (D)।' }]
+          }
+        ]
+      },
+      {
+        id: 'chemistry', name: 'রসায়ন', icon: '🧪', bg: '#fce7f3', color: '#be185d',
+        chapters: [
+          {
+            id: 'chem-3', num: '৩', title: 'পদার্থের গঠন',
+            summary: 'প্রোটন, নিউট্রন, ইলেকট্রন ও আইসোটোপ।',
+            notes: ['নিউক্লিয়াসে প্রোটন (+) ও নিউট্রন (০)। বাইরে ইলেকট্রন (−)।'],
+            shortcuts: ['• **আইসোটোপ** (প) → প্রোটন সমান\n• **আইসোটোন** (ন) → নিউট্রন সমান'],
+            formulas: [{ title: 'ভরসংখ্যা', expr: 'A = p + n', desc: 'n = A − p।' }, { title: 'শক্তিস্তর', expr: '2n²', desc: 'K=2, L=8, M=18।' }],
+            examples: [{ q: '²³₁₁Na-এর নিউট্রন সংখ্যা?', step: '23 − 11 = 12টি।' }],
+            quiz: [{ q: 'আইসোটোপে কোনটি সমান?', opts: ['ভরসংখ্যা', 'নিউট্রন', 'প্রোটন', 'আকার'], ans: 2, exp: 'প্রোটন সংখ্যা সমান।' }]
+          },
+          {
+            id: 'chem-4', num: '৪', title: 'পর্যায় সারণি',
+            summary: 'মোট মৌল, পর্যায় ও গ্রুপের সংখ্যা।',
+            notes: ['আধুনিক পর্যায় সারণিতে মোট **১১৮টি মৌল**, **৭টি পর্যায়** এবং **১৮টি গ্রুপ** আছে।', 'গ্রুপ ১-এর মৌলগুলো ক্ষার ধাতু (যেমন Na, K), গ্রুপ ১৭ হ্যালোজেন (F, Cl, Br, I), গ্রুপ ১৮ নিষ্ক্রিয় গ্যাস (He, Ne, Ar)।'],
+            shortcuts: ['হ্যালোজেন মনে রাখো: **"ফুলে কলি বড় ইলিশ"** (F, Cl, Br, I)।'],
+            formulas: [{ title: 'পর্যায় ও গ্রুপ', expr: '৭টি পর্যায়, ১৮টি গ্রুপ', desc: '১১৮টি মৌল।' }],
+            examples: [{ q: 'নিষ্ক্রিয় গ্যাস কোন গ্রুপে থাকে?', step: 'গ্রুপ ১৮-তে (He, Ne, Ar, Kr, Xe, Rn)।' }],
+            quiz: [{ q: 'পর্যায় সারণিতে মোট গ্রুপ কয়টি?', opts: ['৭', '৮', '১৮', '২০'], ans: 2, exp: 'মোট ১৮টি গ্রুপ।' }]
+          },
+          {
+            id: 'chem-5', num: '৫', title: 'রাসায়নিক বন্ধন',
+            summary: 'আয়নিক ও সমযোজী বন্ধন চেনার শর্টকাট।',
+            notes: ['ধাতু ইলেকট্রন ত্যাগ করে (+), অধাতু গ্রহণ করে (−)।'],
+            shortcuts: ['• **ধাতু + অধাতু** → **আয়নিক বন্ধন** (যেমন NaCl)\n• **অধাতু + অধাতু** → **সমযোজী বন্ধন** (যেমন H₂O, CO₂)'],
+            formulas: [{ title: 'খাবার লবণ', expr: 'NaCl', desc: 'আয়নিক যৌগ।' }],
+            examples: [{ q: 'H₂O কোন ধরনের বন্ধন?', step: 'H ও O উভয়ই অধাতু → তাই সমযোজী বন্ধন।' }],
+            quiz: [{ q: 'NaCl-এ কোন বন্ধন আছে?', opts: ['আয়নিক', 'সমযোজী', 'ধাতব', 'হাইড্রোজেন'], ans: 0, exp: 'Na ধাতু ও Cl অধাতু।' }]
+          },
+          {
+            id: 'chem-9', num: '৯', title: 'এসিড, ক্ষারক ও pH',
+            summary: 'লিটমাস ও pH স্কেল চেনার সহজ উপায়।',
+            notes: ['pH = 7 নিরপেক্ষ। pH < 7 এসিড। pH > 7 ক্ষারক।'],
+            shortcuts: ['**এসিড = অনিলা** (অম্ল → নীল লিটমাসকে লাল করে)।'],
+            formulas: [{ title: 'নিরপেক্ষ পানি', expr: 'pH = 7', desc: 'কম এসিড, বেশি ক্ষার।' }],
+            examples: [{ q: 'লেবুর রসের pH 3 হলে এটি কী?', step: '3 < 7 → অম্লীয় (এসিড)।' }],
+            quiz: [{ q: 'বিশুদ্ধ পানির pH কত?', opts: ['0', '5', '7', '14'], ans: 2, exp: 'নিরপেক্ষ তাই pH = 7।' }]
+          }
+          ,
+          {
+            id: 'chem-6', num: '৬', title: 'মোলের ধারণা ও রাসায়নিক গণনা',
+            summary: 'অ্যাভোগ্যাড্রো সংখ্যা ও মোলার আয়তন।',
+            notes: ['১ মোল যে কোনো পদার্থে ৬.০২৩ × ১০²³ টি অণু/পরমাণু থাকে।', 'প্রমাণ অবস্থায় (STP) ১ মোল যে কোনো গ্যাসের আয়তন ২২.৪ লিটার।'],
+            shortcuts: ['STP-তে আয়তন চাইলে শুধু **মোল সংখ্যা × ২২.৪ লিটার** করো!'],
+            formulas: [{ title: 'মোল সংখ্যা', expr: 'n = W / M', desc: 'W = প্রদত্ত ভর, M = আণবিক ভর।' }],
+            examples: [{ q: 'H₂O-এর আণবিক ভর কত?', step: '2×1 + 16 = 18 g/mol।' }],
+            quiz: [{ q: 'STP-তে ১ মোল গ্যাসের আয়তন কত?', opts: ['১১.২ লিটার', '২২.৪ লিটার', '৪৪.৮ লিটার', '১০০ লিটার'], ans: 1, exp: 'সর্বদা ২২.৪ লিটার।' }]
+          },
+          {
+            id: 'chem-11', num: '১১', title: 'জৈব যৌগ (হাইড্রোকার্বন)',
+            summary: 'অ্যালকেন, অ্যালকিন ও অ্যালকাইনের সাধারণ সংকেত।',
+            notes: ['কার্বন ও হাইড্রোজেন দ্বারা গঠিত যৌগই হাইড্রোকার্বন।'],
+            shortcuts: ['• **অ্যালকেন (−একক বন্ধন):** CₙH₂ₙ₊₂ (**যোগ ২**)
+• **অ্যালকিন (= দ্বিবন্ধন):** CₙH₂ₙ (**শুধু দ্বিগুণ**)
+• **অ্যালকাইন (≡ ত্রিবন্ধন):** CₙH₂ₙ₋₂ (**বিয়োগ ২**)'],
+            formulas: [{ title: 'মিথেন (১ম অ্যালকেন)', expr: 'CH₄', desc: 'প্রাকৃতিক গ্যাসের প্রধান উপাদান।' }],
+            examples: [{ q: 'ইথিন (n=2, অ্যালকিন) এর সংকেত?', step: 'C₂H₂ₓ₂ = C₂H₄।' }],
+            quiz: [{ q: 'অ্যালকিনের সাধারণ সংকেত কোনটি?', opts: ['CₙH₂ₙ₊₂', 'CₙH₂ₙ', 'CₙH₂ₙ₋₂', 'CₙHₙ'], ans: 1, exp: 'অ্যালকিন = CₙH₂ₙ।' }]
+          }
+          ,
+          {
+            id: 'chem-1', num: '১', title: 'রসায়নের ধারণা ও নিরাপত্তা চিহ্ন',
+            summary: 'বিস্ফোরক, দাহ্য ও বিষাক্ত পদার্থের প্রতীক।',
+            notes: ['ল্যাবরেটরিতে কাজ করার সময় নিরাপত্তা চিহ্ন জানা খুব জরুরি।', 'আগুন ধরে যায় এমন পদার্থ হলো **দাহ্য পদার্থ** (যেমন পেট্রোল, অ্যালকোহল)।'],
+            shortcuts: ['ট্রিফয়েল চিহ্ন দেখলে বুঝবে **তেজস্ক্রিয়** পদার্থ!'],
+            formulas: [{ title: 'সর্বজনীন দ্রাবক', expr: 'পানি (H₂O)', desc: 'বেশিরভাগ পদার্থ দ্রবীভূত হয়।' }],
+            examples: [{ q: 'কাঁচা আম টক লাগে কেন?', step: 'জৈব এসিড থাকার কারণে।' }],
+            quiz: [{ q: 'ট্রিফয়েল চিহ্নটি কী নির্দেশ করে?', opts: ['দাহ্য', 'বিষাক্ত', 'তেজস্ক্রিয়', 'ক্ষয়কারী'], ans: 2, exp: 'ট্রিফয়েল = তেজস্ক্রিয়।' }]
+          }
+        ]
+      },
+      {
+        id: 'biology', name: 'জীববিজ্ঞান', icon: '🌿', bg: '#dcfce7', color: '#15803d',
+        chapters: [
+          {
+            id: 'bio-2', num: '২', title: 'জীবকোষ ও টিস্যু',
+            summary: 'কোষের অঙ্গাণু মনে রাখার সহজ শর্টকাট।',
+            notes: ['মাইটোকন্ড্রিয়া শক্তি (ATP) বানায়। রাইবোসোম প্রোটিন বানায়। কোষপ্রাচীর শুধু উদ্ভিদকোষে থাকে।'],
+            shortcuts: ['• নিউক্লিয়াস = বস\n• মাইটোকন্ড্রিয়া = জেনারেটর\n• রাইবোসোম = প্রোটিন কারখানা'],
+            formulas: [{ title: 'সালোকসংশ্লেষণ', expr: '6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O', desc: 'আলো ও ক্লোরোফিলের উপস্থিতিতে।' }],
+            examples: [{ q: 'উদ্ভিদকোষে আছে কিন্তু প্রাণিকোষে নেই?', step: 'কোষপ্রাচীর ও ক্লোরোপ্লাস্ট।' }],
+            quiz: [{ q: 'কোষের "পাওয়ার হাউস" কোনটি?', opts: ['রাইবোসোম', 'মাইটোকন্ড্রিয়া', 'লাইসোসোম', 'গলজি বস্তু'], ans: 1, exp: 'ATP তৈরি করে।' }]
+          },
+          {
+            id: 'bio-6', num: '৬', title: 'রক্ত ও সংবহন',
+            summary: 'রক্তের গ্রুপ ও হৃৎপিণ্ডের তথ্য।',
+            notes: ['রক্তের রঙ লাল হয় **হিমোগ্লোবিন** থাকার কারণে।', 'মানুষের হৃৎপিণ্ডে ৪টি প্রকোষ্ঠ আছে (২টি অলিন্দ, ২টি নিলয়)।'],
+            shortcuts: ['• **O গ্রুপ** = সর্বজনীন দাতা (সবাইকে দিতে পারে)\n• **AB গ্রুপ** = সর্বজনীন গ্রহীতা (সবার থেকে নিতে পারে)'],
+            formulas: [{ title: 'হৃৎপিণ্ডের প্রকোষ্ঠ', expr: '৪টি (২ অলিন্দ + ২ নিলয়)', desc: 'মানবদেহ।' }],
+            examples: [{ q: 'জরুরি অবস্থায় কোন গ্রুপের রক্ত সবাইকে দেওয়া যায়?', step: 'O নেগেটিভ (সর্বজনীন দাতা)।' }],
+            quiz: [{ q: 'কোন রক্তের গ্রুপকে সর্বজনীন দাতা বলে?', opts: ['A', 'B', 'AB', 'O'], ans: 3, exp: 'O গ্রুপ সবাইকে রক্ত দিতে পারে।' }]
+          }
+          ,
+          {
+            id: 'bio-4', num: '৪', title: 'জীবনীশক্তি (সালোকসংশ্লেষণ ও শ্বসন)',
+            summary: 'উদ্ভিদের খাদ্য তৈরি ও শক্তি উৎপাদন।',
+            notes: ['সালোকসংশ্লেষণ দিনের বেলায় সূর্যের আলোতে ঘটে এবং অক্সিজেন (O₂) নির্গত হয়।', 'শ্বসন প্রক্রিয়া দিন-রাত সবসময়ই চলে এবং শক্তি (ATP) উৎপন্ন হয়।'],
+            shortcuts: ['• **সালোকসংশ্লেষণ:** CO₂ নেয়, O₂ ছাড়ে।
+• **শ্বসন:** O₂ নেয়, CO₂ ছাড়ে।'],
+            formulas: [{ title: 'সবাত শ্বসনে মোট ATP', expr: '৩৮টি ATP', desc: '১ অণু গ্লুকোজ থেকে।' }],
+            examples: [{ q: 'সালোকসংশ্লেষণের প্রধান অঙ্গ কোনটি?', step: 'উদ্ভিদের সবুজ পাতা (ক্লোরোপ্লাস্ট)।' }],
+            quiz: [{ q: '১ অণু গ্লুকোজ থেকে সবাত শ্বসনে কয়টি ATP তৈরি হয়?', opts: ['২টি', '১৮টি', '৩৮টি', '৪০টি'], ans: 2, exp: 'সবাত শ্বসনে মোট ৩৮টি ATP তৈরি হয়।' }]
+          },
+          {
+            id: 'bio-12', num: '১২', title: 'জীবের বংশগতি (DNA ও ক্রোমোসোম)',
+            summary: 'ক্রোমোসোম সংখ্যা ও লিঙ্গ নির্ধারণ।',
+            notes: ['মানুষের প্রতিটি দেহকোষে **২৩ জোড়া (৪৬টি)** ক্রোমোসোম থাকে।', 'এর মধ্যে ২২ জোড়া অটোসোম এবং ১ জোড়া সেক্স ক্রোমোসোম (XX নারী, XY পুরুষ)।'],
+            shortcuts: ['বংশগতির প্রধান উপাদান **DNA** এবং এর একক **জিন (Gene)**।'],
+            formulas: [{ title: 'ক্রোমোসোম সংখ্যা', expr: '২৩ জোড়া (৪৬টি)', desc: 'মানবদেহ।' }],
+            examples: [{ q: 'পুরুষের সেক্স ক্রোমোসোম কোনটি?', step: 'XY (নারীর XX)।' }],
+            quiz: [{ q: 'মানুষের দেহকোষে মোট ক্রোমোসোম কয়টি?', opts: ['২৩টি', '৪৪টি', '৪৬টি', '৪৮টি'], ans: 2, exp: '২৩ জোড়া = ৪৬টি।' }]
+          }
+        ]
+      },
+      {
+        id: 'bangla', name: 'বাংলা ব্যাকরণ', icon: '📖', bg: '#ede9fe', color: '#6d28d9',
+        chapters: [
+          {
+            id: 'bn-1', num: '১', title: 'সন্ধি ও সমাস',
+            summary: 'এক নজরে সমাস চেনার ৫ সেকেন্ডের কৌশল।',
+            notes: ['ধ্বনির মিলন = সন্ধি। পদের মিলন = সমাস।'],
+            shortcuts: ['• **ও / এবং / আর** → দ্বন্দ্ব\n• **যার / যাতে** → বহুব্রীহি\n• **যে / মতো** → কর্মধারয়\n• **সংখ্যা + সমাহার** → দ্বিগু'],
+            formulas: [{ title: 'স্বরসন্ধি', expr: 'অ/আ + অ/আ = আ', desc: 'নব + অন্ন = নবান্ন।' }],
+            examples: [{ q: '"ত্রিফলা" কোন সমাস?', step: 'শুরুতে সংখ্যা (৩) + সমাহার → দ্বিগু সমাস।' }],
+            quiz: [{ q: '"নবান্ন" এর সন্ধি বিচ্ছেদ?', opts: ['নব + আন্ন', 'নব + অন্ন', 'নবা + অন্ন', 'নবঃ + অন্ন'], ans: 1, exp: 'নব + অন্ন = নবান্ন।' }]
+          },
+          {
+            id: 'bn-2', num: '২', title: 'কারক ও বিভক্তি',
+            summary: 'কে, কী, কোথায় প্রশ্ন করেই কারক চিনো।',
+            notes: ['ক্রিয়াপদকে প্রশ্ন করে সহজেই ৬ প্রকার কারক বের করা যায়।'],
+            shortcuts: ['• **কে / কারা** → কর্তৃকারক\n• **কী / কাকে** → কর্মকারক\n• **কিসের দ্বারা** → করণ কারক\n• **কোথায় / কখন** → অধিকরণ কারক'],
+            formulas: [{ title: 'কারকের সংখ্যা', expr: '৬ প্রকার', desc: 'কর্তৃ, কর্ম, করণ, সম্প্রদান, অপাদান, অধিকরণ।' }],
+            examples: [{ q: '"মা শিশুকে চাঁদ দেখাচ্ছেন" — শিশুকে?', step: 'কাকে দেখাচ্ছেন? শিশুকে → কর্মকারক।' }],
+            quiz: [{ q: 'ক্রিয়াকে "কোথায়" দিয়ে প্রশ্ন করলে কোন কারক পাওয়া যায়?', opts: ['কর্তৃ', 'কর্ম', 'করণ', 'অধিকরণ'], ans: 3, exp: 'স্থান/সময় বোঝালে অধিকরণ কারক।' }]
+          }
+          ,
+          {
+            id: 'bn-3', num: '৩', title: 'বাগধারা ও বিপরীত শব্দ',
+            summary: 'SSC-তে বারবার আসা বাগধারা।',
+            notes: ['অগাধ জলের মাছ = খুব চালাক।', 'অরণ্যে রোদন = নিষ্ফল আবেদন।', 'ডুমুরের ফুল = অদৃশ্য বস্তু।', 'তামার বিষ = অর্থের কুপ্রভাব।'],
+            shortcuts: ['বিপরীত শব্দে সাধারণত "অ/অন/কু/বি" যোগ করে সহজেই বিপরীত করা যায় (যেমন: ন্যায়→অন্যায়, সৎ→অসৎ)।'],
+            formulas: [{ title: 'এক কথায় প্রকাশ', expr: 'যা সহজে পাওয়া যায় = সুলভ', desc: 'যা সহজে পাওয়া যায় না = দুর্লভ।' }],
+            examples: [{ q: '"অমাবস্যার চাঁদ" বাগধারার অর্থ কী?', step: 'অতি দুর্লভ বস্তু (যা সহজে দেখা যায় না)।' }],
+            quiz: [{ q: '"অরণ্যে রোদন" বাগধারার অর্থ কী?', opts: ['ভীষণ কান্না', 'নিষ্ফল আবেদন', 'বনের পাখি', 'খুব চালাক'], ans: 1, exp: 'অর্থহীন বা নিষ্ফল আবেদন।' }]
+          }
+        ]
+      },
+      {
+        id: 'english', name: 'English Grammar', icon: '🔤', bg: '#ffedd5', color: '#c2410c',
+        chapters: [
+          {
+            id: 'en-1', num: '১', title: 'Right Form of Verbs',
+            summary: 'বাক্য দেখেই সঠিক verb বসানোর নিয়ম।',
+            notes: ['চিরন্তন সত্য হলে Present Indefinite হয়।', 'Yesterday/ago থাকলে Past Indefinite (V2) হয়।'],
+            shortcuts: ['• **always/daily** → V1 (s/es)\n• **yesterday/ago/last** → V2\n• **just/already/yet** → have/has + V3\n• **preposition (to বাদে)** → V + ing'],
+            formulas: [{ title: 'Present Perfect', expr: 'Sub + have/has + V3', desc: 'I have just done it.' }],
+            examples: [{ q: 'He (go) to Dhaka yesterday.', step: 'yesterday → V2 → He went to Dhaka yesterday.' }],
+            quiz: [{ q: 'The sun ___ in the east.', opts: ['rise', 'rises', 'rose', 'rising'], ans: 1, exp: 'চিরন্তন সত্য তাই rises।' }]
+          },
+          {
+            id: 'en-2', num: '২', title: 'Voice Change',
+            summary: 'Active থেকে Passive করার সহজ সূত্র।',
+            notes: ['Passive করার সময় মূল verb সবসময় **V3 (Past Participle)** হয়।'],
+            shortcuts: ['১. Object কে Subject বানাও\n২. Tense অনুযায়ী be-verb দাও\n৩. মূল verb এর **V3** দাও\n৪. **by** + Subject এর Object দাও'],
+            formulas: [{ title: 'Present Indefinite Passive', expr: 'Obj + am/is/are + V3 + by + Sub', desc: 'Rice is eaten by me.' }],
+            examples: [{ q: 'I write a letter.', step: 'A letter is written by me.' }],
+            quiz: [{ q: 'Passive voice-এ verb এর কোন form বসে?', opts: ['V1', 'V2', 'V3', 'V-ing'], ans: 2, exp: 'সবসময় V3 (Past Participle)।' }]
+          }
+          ,
+          {
+            id: 'en-3', num: '৩', title: 'Narration (উক্তি পরিবর্তন)',
+            summary: 'Direct থেকে Indirect করার সহজ নিয়ম।',
+            notes: ['Reporting verb past tense (said) হলে ভেতরের tense এক ধাপ past হয়ে যায়।', 'চিরন্তন সত্য হলে ভেতরের tense কখনো বদলায় না।'],
+            shortcuts: ['• **Assertive** → that
+• **Interrogative (Yes/No)** → if / whether
+• **Imperative** → to + V1'],
+            formulas: [{ title: 'Pronoun পরিবর্তন', expr: '1st → Subject, 2nd → Object, 3rd → No change', desc: 'সবচেয়ে সহজ সূত্র (SON)।' }],
+            examples: [{ q: 'He said, "I am happy."', step: 'He said that he was happy.' }],
+            quiz: [{ q: 'Direct speech-এ "yesterday" থাকলে Indirect-এ কী হয়?', opts: ['today', 'the next day', 'the previous day', 'that day'], ans: 2, exp: 'yesterday → the previous day।' }]
+          }
+        ]
+      },
+      {
+        id: 'ict', name: 'আইসিটি (ICT)', icon: '💻', bg: '#e0e7ff', color: '#3730a3',
+        chapters: [
+          {
+            id: 'ict-1', num: '৩', title: 'সংখ্যা পদ্ধতি (বাইনারি)',
+            summary: 'ডেসিমেল থেকে বাইনারি করার ৮-৪-২-১ জাদু।',
+            notes: ['কম্পিউটার শুধু 0 এবং 1 বোঝে (ভিত্তি ২)।'],
+            shortcuts: ['**৮-৪-২-১ জাদু:** যে সংখ্যার বাইনারি লাগবে, তার জন্য যেগুলোর যোগফল লাগে তার নিচে **1** দাও, বাকিগুলোতে **0**। যেমন 10 = 8+2 → **1010**।'],
+            formulas: [{ title: 'ভিত্তি (Base)', expr: 'বাইনারি=2, অক্টাল=8, ডেসিমেল=10, হেক্সা=16', desc: 'সবচেয়ে কমন MCQ।' }],
+            examples: [{ q: '(5)₁₀-এর বাইনারি মান কত?', step: '4 + 1 = 5 → 101।' }],
+            quiz: [{ q: '(5)₁₀ এর বাইনারি মান কোনটি?', opts: ['100', '101', '110', '111'], ans: 1, exp: '4+1 = 5 → 101।' }]
+          },
+          {
+            id: 'ict-2', num: '২', title: 'সাইবার নিরাপত্তা ও পাসওয়ার্ড',
+            summary: 'ফিশিং, হ্যাকিং ও শক্তিশালী পাসওয়ার্ডের নিয়ম।',
+            notes: ['কারো অনুমতি ছাড়া কম্পিউটারে প্রবেশ করাকে হ্যাকিং বলে।', 'বড় হাতের অক্ষর, ছোট হাতের অক্ষর, সংখ্যা ও চিহ্ন মিশিয়ে পাসওয়ার্ড দেওয়া নিরাপদ।'],
+            shortcuts: ['ভুয়া লিংক বা লটারির মেসেজ দিয়ে তথ্য চুরি করাই **ফিশিং (Phishing)**!'],
+            formulas: [{ title: 'কম্পিউটারের ভাইরাস', expr: 'ক্ষতিকর প্রোগ্রাম', desc: 'অ্যান্টিভাইরাস দিয়ে রক্ষা করা যায়।' }],
+            examples: [{ q: 'শক্তিশালী পাসওয়ার্ডের উদাহরণ?', step: 'Dhaka@2026# (অক্ষর + সংখ্যা + চিহ্ন)।' }],
+            quiz: [{ q: 'ভুয়া লিংক দিয়ে পাসওয়ার্ড চুরি করাকে কী বলে?', opts: ['ফিশিং', 'ব্লগিং', 'ব্রাউজিং', 'শেয়ারিং'], ans: 0, exp: 'একে ফিশিং (Phishing) বলে।' }]
+          }
+        ]
+      }
+      ,
+      {
+        id: 'accounting', group: 'commerce', name: 'হিসাববিজ্ঞান', icon: '🧾', bg: '#ecfdf5', color: '#047857',
+        chapters: [
+          {
+            id: 'acc-1', num: '২', title: 'লেনদেন ও হিসাব সমীকরণ',
+            summary: 'সম্পদ, দায় ও মালিকানাস্বত্বের মূল সূত্র।',
+            notes: ['যে ঘটনা আর্থিক অবস্থার পরিবর্তন ঘটায়, তাই লেনদেন।', 'প্রতিটি লেনদেনের দুটি পক্ষ থাকে (ডেবিট ও ক্রেডিট)।'],
+            shortcuts: ['হিসাব সমীকরণ: **A = L + E**
+• A = সম্পদ (Asset)
+• L = দায় (Liability)
+• E = মালিকানাস্বত্ব (Equity)'],
+            formulas: [{ title: 'হিসাব সমীকরণ', expr: 'A = L + E', desc: 'E = C (মূলধন) + R (আয়) − Ex (ব্যয়) − D (উত্তোলন)।' }],
+            examples: [{ q: 'সম্পদ ৫ লক্ষ টাকা এবং দায় ২ লক্ষ টাকা হলে মালিকানাস্বত্ব কত?', step: 'E = A − L = 5,00,000 − 2,00,000 = 3,00,000 টাকা।' }],
+            quiz: [{ q: 'হিসাব সমীকরণ নিচের কোনটি?', opts: ['A = L − E', 'A = L + E', 'L = A + E', 'E = A + L'], ans: 1, exp: 'সম্পদ = দায় + মালিকানাস্বত্ব (A = L + E)।' }]
+          },
+          {
+            id: 'acc-2', num: '৬', title: 'জাবেদা ও ডেবিট-ক্রেডিট',
+            summary: 'কোনটি ডেবিট আর কোনটি ক্রেডিট তার ৫ সেকেন্ডের ট্রিক।',
+            notes: ['সকল সম্পদ ও ব্যয় বৃদ্ধি পেলে **ডেবিট** হয়।', 'সকল আয়, দায় ও মূলধন বৃদ্ধি পেলে **ক্রেডিট** হয়।'],
+            shortcuts: ['মনে রাখো **"সব বেড়ে ডেবিট, আদম বেড়ে ক্রেডিট"**:
+• **স**ম্পদ ও **ব**্যয় বাড়লে = **ডেবিট**
+• **আ**য়, **দ**ায় ও **ম**ূলধন বাড়লে = **ক্রেডিট**'],
+            formulas: [{ title: 'দু-তরফা দাখিলা নীতি', expr: 'মোট ডেবিট = মোট ক্রেডিট', desc: 'প্রতিটি জাবেদায় সমান থাকবে।' }],
+            examples: [{ q: 'নগদে আসবাবপত্র ক্রয় ১০,০০০ টাকা। জাবেদা কী হবে?', step: 'আসবাবপত্র (সম্পদ) বাড়লো → ডেবিট।
+নগদ টাকা (সম্পদ) কমলো → ক্রেডিট।
+জাবেদা: আসবাবপত্র হিসাব ডেবিট, নগদান হিসাব ক্রেডিট।' }],
+            quiz: [{ q: 'বেতন প্রদান করলে কোন হিসাব ডেবিট হবে?', opts: ['নগদান হিসাব', 'বেতন হিসাব', 'মূলধন হিসাব', 'ক্রয় হিসাব'], ans: 1, exp: 'বেতন একটি ব্যয়; ব্যয় বাড়লে ডেবিট হয়।' }]
+          }
+          ,
+          {
+            id: 'acc-3', num: '৭', title: 'খতিয়ান (Ledger) ও রেওয়ামিল',
+            summary: 'হিসাবের পাকা বই ও গাণিতিক শুদ্ধতা যাচাই।',
+            notes: ['খতিয়ানকে হিসাবের **পাকা বই** বা **সকল বইয়ের রাজা** বলা হয়।', 'গাণিতিক শুদ্ধতা যাচাই করতে **রেওয়ামিল** প্রস্তুত করা হয়।'],
+            shortcuts: ['• **জাবেদা** = প্রাথমিক বই
+• **খতিয়ান** = পাকা বই / রাজা'],
+            formulas: [{ title: 'রেওয়ামিলের সূত্র', expr: 'ডেবিট যোগফল = ক্রেডিট যোগফল', desc: 'গাণিতিক শুদ্ধতা।' }],
+            examples: [{ q: 'খতিয়ানের জের দিয়ে কী তৈরি করা হয়?', step: 'রেওয়ামিল (Trial Balance)।' }],
+            quiz: [{ q: 'কোনটিকে হিসাবের পাকা বই বলা হয়?', opts: ['জাবেদা', 'খতিয়ান', 'রেওয়ামিল', 'নগদান বই'], ans: 1, exp: 'খতিয়ান হলো হিসাবের পাকা বই।' }]
+          }
+        ]
+      },
+      {
+        id: 'business', group: 'commerce', name: 'ব্যবসায় উদ্যোগ', icon: '🏪', bg: '#fef9c3', color: '#a16207',
+        chapters: [
+          {
+            id: 'bus-1', num: '৪', title: 'মালিকানার ভিত্তিতে ব্যবসায়',
+            summary: 'একমালিকানা, অংশীদারি ও কোম্পানি সংগঠন।',
+            notes: ['সবচেয়ে প্রাচীন ও সহজ ব্যবসায় হলো একমালিকানা ব্যবসায়।', 'বাংলাদেশে অংশীদারি ব্যবসায় ১৯৩২ সালের আইন অনুযায়ী চলে।'],
+            shortcuts: ['অংশীদারি সদস্য সংখ্যা:
+• সাধারণ ব্যবসায়: **২ থেকে ২০ জন**
+• ব্যাংকিং ব্যবসায়: **২ থেকে ১০ জন**'],
+            formulas: [{ title: 'অংশীদারি আইন', expr: '১৯৩২ সাল', desc: 'কোম্পানি আইন: ১৯৯৪ সাল।' }],
+            examples: [{ q: 'একটি সাধারণ অংশীদারি ব্যবসায়ের সর্বোচ্চ সদস্য কত?', step: 'সর্বোচ্চ ২০ জন (ব্যাংকিং হলে ১০ জন)।' }],
+            quiz: [{ q: 'বাংলাদেশে কোম্পানি আইন কত সালের?', opts: ['১৯১৩', '১৯৩২', '১৯৯৪', '২০১০'], ans: 2, exp: 'কোম্পানি আইন ১৯৯৪ সালের।' }]
+          }
+          ,
+          {
+            id: 'bus-2', num: '১', title: 'ব্যবসায় পরিচিতি ও পরিবেশ',
+            summary: 'প্রাথমিক, মাধ্যমিক ও সেবা শিল্পের পার্থক্য।',
+            notes: ['মুনাফা অর্জনের উদ্দেশ্যে পণ্য বা সেবা উৎপাদন ও বণ্টনকে ব্যবসায় বলে।', 'ব্যাংকিং, বিমা, পরিবহন হলো ব্যবসায়ের সহায়ক কার্যাবলি।'],
+            shortcuts: ['ব্যবসায় = **শিল্প** (উৎপাদন) + **বাণিজ্য** (বণ্টন) + **প্রত্যক্ষ সেবা**।'],
+            formulas: [{ title: 'মালিকানার মূল উদ্দেশ্য', expr: 'মুনাফা অর্জন', desc: 'সামাজিক দায়বদ্ধতাসহ।' }],
+            examples: [{ q: 'পরিবহন কোন ধরনের বাধা দূর করে?', step: 'স্থানগত বাধা (এক জায়গা থেকে অন্য জায়গায় নেয়)।' }],
+            quiz: [{ q: 'গুদামজাতকরণ ব্যবসায়ের কোন ধরনের বাধা দূর করে?', opts: ['স্থানগত', 'সময়গত', 'অর্থগত', 'ঝুঁকিগত'], ans: 1, exp: 'গুদামজাতকরণ সময়গত বাধা দূর করে।' }]
+          }
+        ]
+      },
+      {
+        id: 'finance', group: 'commerce', name: 'ফিন্যান্স ও ব্যাংকিং', icon: '🏦', bg: '#ecfeff', color: '#0e7490',
+        chapters: [
+          {
+            id: 'fin-1', num: '৩', title: 'অর্থের সময়মূল্য',
+            summary: 'ভবিষ্যৎ মূল্য (FV) ও বর্তমান মূল্য (PV) সূত্র।',
+            notes: ['আজকের ১০০ টাকা আর ১ বছর পরের ১০০ টাকার মূল্য সমান নয় — এটাই অর্থের সময়মূল্য।'],
+            shortcuts: ['• **ভবিষ্যৎ মূল্য (FV)** চাইলে → **গুণ** হবে: PV × (1 + i)ⁿ
+• **বর্তমান মূল্য (PV)** চাইলে → **ভাগ** হবে: FV ÷ (1 + i)ⁿ'],
+            formulas: [{ title: 'ভবিষ্যৎ মূল্য (FV)', expr: 'FV = PV(1 + i)ⁿ', desc: 'i = সুদের হার, n = বছর।' }],
+            examples: [{ q: '১০% সুদে ১০০ টাকার ১ বছর পরের ভবিষ্যৎ মূল্য?', step: 'FV = 100 × (1 + 0.10)¹ = 110 টাকা।' }],
+            quiz: [{ q: 'ভবিষ্যৎ মূল্য থেকে বর্তমান মূল্য বের করার প্রক্রিয়াকে কী বলে?', opts: ['চক্রবৃদ্ধিকরণ', 'বাট্টাকরণ', 'বিনিয়োগ', 'সঞ্চয়'], ans: 1, exp: 'বর্তমান মূল্য (PV) বের করার প্রক্রিয়া হলো বাট্টাকরণ (Discounting)।' }]
+          }
+          ,
+          {
+            id: 'fin-2', num: '৪', title: 'ঝুঁকি ও অনিশ্চয়তা',
+            summary: 'আদর্শ বিচ্যুতি ও ঝুঁকির মূল ধারণা।',
+            notes: ['যে অনিশ্চয়তার অংশ পরিমাপ করা যায়, তাই **ঝুঁকি**।', 'সরকারি ট্রেজারি বিলকে ঝুঁকিমুক্ত বিনিয়োগ বলা হয়।'],
+            shortcuts: ['আদর্শ বিচ্যুতির মান যত **বেশি**, ঝুঁকি তত **বেশি**!'],
+            formulas: [{ title: 'ঝুঁকিমুক্ত আয়', expr: 'ট্রেজারি বিল ও বন্ড', desc: 'সরকার ইস্যু করে।' }],
+            examples: [{ q: 'বিনিয়োগের ঝুঁকি কমানোর সবচেয়ে ভালো উপায় কী?', step: 'বিনিয়োগ বহুমুখীকরণ (পোর্টফোলিও তৈরি)।' }],
+            quiz: [{ q: 'নিচের কোনটি ঝুঁকিমুক্ত বিনিয়োগ?', opts: ['সাধারণ শেয়ার', 'সরকারি ট্রেজারি বিল', 'ব্যবসায় ঋণ', 'কোনোটি নয়'], ans: 1, exp: 'সরকারি ট্রেজারি বিল ঝুঁকিমুক্ত।' }]
+          }
+        ]
+      },
+      {
+        id: 'history', group: 'arts', name: 'ইতিহাস ও বিশ্বসভ্যতা', icon: '🏛️', bg: '#fef2f2', color: '#b91c1c',
+        chapters: [
+          {
+            id: 'his-1', num: '১৩', title: 'ভাষা আন্দোলন ও মুক্তিযুদ্ধ',
+            summary: '১৯৫২ থেকে ১৯৭১ গুরুত্বপূর্ণ সাল এক নজরে।',
+            notes: ['১৯৫২: ভাষা আন্দোলন (২১ ফেব্রুয়ারি)।', '১৯৬৬: ছয় দফা দাবি (বাঙালির মুক্তির সনদ)।', '১৯৬৯: গণঅভ্যুত্থান।', '১৯৭১: মহান মুক্তিযুদ্ধ ও ১৬ ডিসেম্বর বিজয়।'],
+            shortcuts: ['সাল মনে রাখার ক্রম: **৫২ → ৫৪ → ৬৬ → ৬৯ → ৭০ → ৭১**!'],
+            formulas: [{ title: '৬ দফা দাবি', expr: '১৯৬৬ সাল', desc: 'বঙ্গবন্ধু শেখ মুজিবুর রহমান।' }],
+            examples: [{ q: '১৯৭০ সালের নির্বাচনে কোন দল জয়ী হয়?', step: 'বাংলাদেশ আওয়ামী লীগ নিরঙ্কুশ সংখ্যাগরিষ্ঠতা পায়।' }],
+            quiz: [{ q: 'ঐতিহাসিক ৬ দফা দাবি কত সালে পেশ করা হয়?', opts: ['১৯৫২', '১৯৬২', '১৯৬৬', '১৯৬৯'], ans: 2, exp: '১৯৬৬ সালে ৬ দফা দাবি পেশ করা হয়।' }]
+          }
+          ,
+          {
+            id: 'his-2', num: '৩', title: 'প্রাচীন বাংলার জনপদ ও সভ্যতা',
+            summary: 'পুণ্ড্র, বঙ্গ, সমতট ও হরিকেল।',
+            notes: ['বাংলার প্রাচীনতম জনপদ হলো **পুণ্ড্র** (রাজধানী পুণ্ড্রনগর বা মহাস্থানগড়)।', 'সিলেট ও চট্টগ্রাম অঞ্চল প্রাচীনকালে **হরিকেল** নামে পরিচিত ছিল।'],
+            shortcuts: ['মহাস্থানগড় = **পুণ্ড্র** (বগুড়া)।'],
+            formulas: [{ title: 'প্রাচীনতম জনপদ', expr: 'পুণ্ড্র (বগুড়া)', desc: 'সাক্ষ্য: মহাস্থানগড় লিপি।' }],
+            examples: [{ q: 'বরেন্দ্রভূমি কোন অঞ্চলে অবস্থিত?', step: 'উত্তরবঙ্গ (বগুড়া, রাজশাহী, দিনাজপুর)।' }],
+            quiz: [{ q: 'প্রাচীন বাংলার প্রাচীনতম জনপদ কোনটি?', opts: ['বঙ্গ', 'পুণ্ড্র', 'গৌড়', 'সমতট'], ans: 1, exp: 'পুণ্ড্র প্রাচীনতম জনপদ।' }]
+          }
+        ]
+      },
+      {
+        id: 'geography', group: 'arts', name: 'ভূগোল ও পরিবেশ', icon: '🌍', bg: '#f0fdf4', color: '#166534',
+        chapters: [
+          {
+            id: 'geo-1', num: '২', title: 'সৌরজগৎ ও গ্রহসমূহ',
+            summary: 'সূর্য থেকে ক্রমানুসারে ৮টি গ্রহের শর্টকাট।',
+            notes: ['সৌরজগতের কেন্দ্র সূর্য। মোট গ্রহ ৮টি।', 'সবচেয়ে বড় গ্রহ **বৃহস্পতি**, আর সূর্যের সবচেয়ে কাছের গ্রহ **বুধ**।'],
+            shortcuts: ['৮টি গ্রহ মনে রাখো: **"বুশুপৃমবৃণইউনে"**
+বুধ, শুক্র, পৃথিবী, মঙ্গল, বৃহস্পতি, শনি, ইউরেনাস, নেপচুন!'],
+            formulas: [{ title: 'সবচেয়ে উষ্ণ ও উজ্জ্বল গ্রহ', expr: 'শুক্র (Venus)', desc: 'সন্ধ্যাতারা বা শুকতারা বলা হয়।' }],
+            examples: [{ q: 'পৃথিবীর একমাত্র প্রাকৃতিক উপগ্রহ কোনটি?', step: 'চাঁদ।' }],
+            quiz: [{ q: 'সৌরজগতের সবচেয়ে বড় গ্রহ কোনটি?', opts: ['পৃথিবী', 'মঙ্গল', 'বৃহস্পতি', 'শনি'], ans: 2, exp: 'বৃহস্পতি (Jupiter) সবচেয়ে বড় গ্রহ।' }]
+          }
+          ,
+          {
+            id: 'geo-2', num: '৩', title: 'বারিমণ্ডল ও বাংলাদেশের নদ-নদী',
+            summary: 'প্রধান নদী ও সুন্দরবনের অবস্থান।',
+            notes: ['বাংলাদেশের দীর্ঘতম নদী হলো **মেঘনা** (উৎস: বরাক নদী)।', 'পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন **সুন্দরবন**।'],
+            shortcuts: ['পদ্মা + যমুনা = **গোয়ালন্দে** মিলিত হয়।'],
+            formulas: [{ title: 'ক্রান্তীয় অঞ্চল', expr: 'কর্কটক্রান্তি রেখা (২৩.৫° উত্তর)', desc: 'বাংলাদেশের মাঝখান দিয়ে গেছে।' }],
+            examples: [{ q: 'বাংলাদেশের উপর দিয়ে কোন রেখা গেছে?', step: 'কর্কটক্রান্তি রেখা (২৩.৫° উত্তর অক্ষরেখা)।' }],
+            quiz: [{ q: 'পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন কোনটি?', opts: ['আমাজন', 'সুন্দরবন', 'কঙ্গো', 'তাইগা'], ans: 1, exp: 'সুন্দরবন বৃহত্তম ম্যানগ্রোভ বন।' }]
+          }
+        ]
+      },
+      {
+        id: 'civics', group: 'arts', name: 'পৌরনীতি ও নাগরিকতা', icon: '⚖️', bg: '#f5f3ff', color: '#5b21b6',
+        chapters: [
+          {
+            id: 'civ-1', num: '২', title: 'রাষ্ট্র ও সংবিধান',
+            summary: 'রাষ্ট্রের ৪টি অপরিহার্য উপাদান ও মৌলিক অধিকার।',
+            notes: ['একটি রাষ্ট্র গঠনের জন্য ৪টি উপাদান অপরিহার্য: জনসমষ্টি, নির্দিষ্ট ভূখণ্ড, সরকার ও সার্বভৌমত্ব।', 'বাংলাদেশের সংবিধান ১৯৭২ সালের ১৬ ডিসেম্বর কার্যকর হয়।'],
+            shortcuts: ['রাষ্ট্রের ৪টি উপাদান মনে রাখো **"জ-ভূ-স-সা"** (জনসমষ্টি, ভূখণ্ড, সরকার, সার্বভৌমত্ব)।'],
+            formulas: [{ title: 'সর্বোচ্চ ক্ষমতা', expr: 'সার্বভৌমত্ব', desc: 'এটি রাষ্ট্রের প্রাণ।' }],
+            examples: [{ q: 'কোন উপাদানটিকে রাষ্ট্রের প্রাণ বলা হয়?', step: 'সার্বভৌমত্ব (Sovereignty)।' }],
+            quiz: [{ q: 'একটি রাষ্ট্র গঠনের অপরিহার্য উপাদান কয়টি?', opts: ['২টি', '৩টি', '৪টি', '৫টি'], ans: 2, exp: 'জনসমষ্টি, ভূখণ্ড, সরকার ও সার্বভৌমত্ব — মোট ৪টি।' }]
+          }
+          ,
+          {
+            id: 'civ-2', num: '৫', title: 'নাগরিকের অধিকার ও কর্তব্য',
+            summary: 'মৌলিক অধিকার ও ভোটাধিকারের বয়স।',
+            notes: ['বাংলাদেশে ভোট দেওয়ার ন্যূনতম বয়স **১৮ বছর**।', 'আইন মেনে চলা এবং নিয়মিত কর দেওয়া নাগরিকের প্রধান কর্তব্য।'],
+            shortcuts: ['অধিকার ভোগ করতে হলে **কর্তব্য** পালন করতে হবে।'],
+            formulas: [{ title: 'ভোটাধিকারের বয়স', expr: '১৮ বছর', desc: 'বাংলাদেশের সংবিধান অনুযায়ী।' }],
+            examples: [{ q: 'শিক্ষা ও স্বাস্থ্য কোন ধরনের অধিকার?', step: 'সামাজিক ও মৌলিক অধিকার।' }],
+            quiz: [{ q: 'বাংলাদেশে ভোটার হওয়ার ন্যূনতম বয়স কত?', opts: ['১৬', '১৮', '২০', '২১'], ans: 1, exp: 'ন্যূনতম বয়স ১৮ বছর।' }]
+          }
+        ]
+      },
+      {
+        id: 'economics', group: 'arts', name: 'অর্থনীতি', icon: '📊', bg: '#fff7ed', color: '#c2410c',
+        chapters: [
+          {
+            id: 'eco-1', num: '৩', title: 'চাহিদা ও জোগান বিধি',
+            summary: 'দামের সাথে চাহিদা ও জোগানের সম্পর্ক।',
+            notes: ['দাম বাড়লে চাহিদা কমে, দাম কমলে চাহিদা বাড়ে (বিপরীত সম্পর্ক)।', 'দাম বাড়লে জোগান বাড়ে, দাম কমলে জোগান কমে (সমমুখী সম্পর্ক)।'],
+            shortcuts: ['• **চাহিদা** = দামের **বিপরীত** (ক্রেতার চোখ)
+• **জোগান** = দামের **সমমুখী** (বিক্রেতার চোখ)'],
+            formulas: [{ title: 'চাহিদা রেখা', expr: 'বাম থেকে ডানে নিম্নগামী', desc: 'দাম ও চাহিদার বিপরীত সম্পর্কের কারণে।' }],
+            examples: [{ q: 'বাজারে আমের দাম কমে গেলে কী হবে?', step: 'ক্রেতারা বেশি আম কিনবে (চাহিদা বাড়বে)।' }],
+            quiz: [{ q: 'দাম বাড়লে চাহিদার কী হয়?', opts: ['বাড়ে', 'কমে', 'স্থির থাকে', 'শূন্য হয়'], ans: 1, exp: 'দাম ও চাহিদার মধ্যে বিপরীত সম্পর্ক রয়েছে।' }]
+          }
+        ]
+      }
+    ];
+
+    const STATE_KEY = 'shikkhaghor_v7';
+    let state = JSON.parse(localStorage.getItem(STATE_KEY) || 'null') || { score: 0, answered: 0, correct: 0, bookmarks: [] };
+    function saveState() {
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      const el = document.getElementById('topScore');
+      if (el) el.textContent = state.score;
+    }
+    function setActiveNav(name) { document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === name)); }
+    function findChapter(chId) {
+      for (const s of SUBJECTS) {
+        const c = s.chapters.find(x => x.id === chId);
+        if (c) return { subject: s, chapter: c };
+      }
+      return null;
+    }
+    function totalChaptersCount() { return SUBJECTS.reduce((sum, s) => sum + s.chapters.length, 0); }
+
+    function goHome(filter = '') {
+      setActiveNav('home');
+      const app = document.getElementById('app');
+      const filtered = SUBJECTS.filter(s =>
+        s.name.toLowerCase().includes(filter.toLowerCase()) ||
+        s.chapters.some(c => c.title.toLowerCase().includes(filter.toLowerCase()))
+      );
+      app.innerHTML = `
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" placeholder="বিষয় বা অধ্যায় খুঁজুন (যেমন: গতি, ত্রিকোণমিতি, সমাস, লগ)..." value="${filter}" />
+        </div>
+        <section class="hero-card">
+          <h2>সহজ শর্টকাটে নিজে নিজেই শেখো!</h2>
+          <p>মোট ${SUBJECTS.length}টি বিষয়ের ${totalChaptersCount()}টি গুরুত্বপূর্ণ অধ্যায় — নোট, শর্টকাট, সমাধান ও কুইজসহ ১০০% ফ্রি।</p>
+          <div class="stats-row">
+            <div class="stat-box"><span class="num">${state.answered}</span><span class="lbl">কুইজ দিয়েছো</span></div>
+            <div class="stat-box"><span class="num">${state.correct}</span><span class="lbl">সঠিক উত্তর</span></div>
+            <div class="stat-box"><span class="num">${state.bookmarks.length}</span><span class="lbl">সংরক্ষিত</span></div>
+          </div>
+        </section>
+        <div class="section-head"><h3>সব বিষয়</h3><span class="badge">${totalChaptersCount()}টি অধ্যায়</span></div>
+        <div class="subject-grid">
+          ${filtered.map(s => `
+            <div class="subject-card" onclick="openSubject('${s.id}')">
+              <div class="subject-icon" style="background:${s.bg}; color:${s.color}">${s.icon}</div>
+              <h4>${s.name}</h4>
+              <span class="meta">${s.chapters.length}টি অধ্যায় • শর্টকাটসহ</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="tip-banner"><strong>অফলাইন সুবিধা:</strong> ব্রাউজারের মেনু থেকে <strong>"Add to Home Screen"</strong> ক্লিক করলে এটি ফোনে আসল অ্যাপের মতোই থাকবে এবং ইন্টারনেট ছাড়াই চলবে।</div>
+      `;
+      const si = document.getElementById('searchInput');
+      if (si) { si.addEventListener('input', e => goHome(e.target.value)); if (filter) { si.focus(); si.setSelectionRange(filter.length, filter.length); } }
+      saveState();
+    }
+    function goSubjects() { goHome(''); setActiveNav('subjects'); }
+    function openSubject(subId) {
+      setActiveNav('subjects');
+      const s = SUBJECTS.find(x => x.id === subId);
+      if (!s) return goHome();
+      document.getElementById('app').innerHTML = `
+        <button class="back-btn" onclick="goHome()">← হোমে ফিরে যাও</button>
+        <div class="card" style="display:flex; align-items:center; gap:14px; background:${s.bg}; border-color:transparent;">
+          <div style="font-size:34px;">${s.icon}</div>
+          <div><h2 style="font-size:21px; color:${s.color};">${s.name}</h2><p style="font-size:13.5px; color:#334155;">নবম-দশম শ্রেণি • ${s.chapters.length}টি অধ্যায়</p></div>
+        </div>
+        <div class="section-head"><h3>অধ্যায় তালিকা</h3></div>
+        ${s.chapters.map(c => `
+          <div class="chapter-item" onclick="openChapter('${c.id}', 'notes')">
+            <div class="chapter-num">${c.num}</div>
+            <div class="chapter-info"><h4>${c.title} ${state.bookmarks.includes(c.id) ? '🔖' : ''}</h4><p>${c.summary}</p></div>
+            <span style="color:var(--primary); font-weight:700;">›</span>
+          </div>
+        `).join('')}
+      `;
+    }
+    function openChapter(chId, tab = 'notes') {
+      const found = findChapter(chId);
+      if (!found) return goHome();
+      const { subject, chapter } = found;
+      const isSaved = state.bookmarks.includes(chapter.id);
+      let bodyHtml = '';
+      if (tab === 'notes') {
+        bodyHtml = `<div class="card note-box"><h4>📝 একদম সহজ মূল কথা</h4><ul>${chapter.notes.map(n => `<li>${n}</li>`).join('')}</ul><div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="openChapter('${chapter.id}', 'shortcuts')">শর্টকাট ও সূত্র দেখো →</button><button class="btn btn-outline btn-sm" onclick="openChapter('${chapter.id}', 'quiz')">কুইজ দাও</button></div></div>`;
+      } else if (tab === 'shortcuts') {
+        bodyHtml = `${(chapter.shortcuts || []).map(sc => `<div class="shortcut-box"><div class="s-label">💡 মনে রাখার সহজ শর্টকাট</div><div class="s-text" style="white-space:pre-line;">${sc.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div></div>`).join('')}${(chapter.formulas || []).map(f => `<div class="formula-box"><div class="f-title">${f.title}</div><div class="f-expr">${f.expr}</div><div class="f-desc">${f.desc}</div></div>`).join('')}`;
+      } else if (tab === 'examples') {
+        bodyHtml = (chapter.examples || []).map(ex => `<div class="example-box"><div class="e-q">${ex.q}</div><div class="e-step">${ex.step}</div></div>`).join('');
+      } else if (tab === 'quiz') {
+        renderQuiz(chapter.quiz, chapter.title, () => openChapter(chapter.id, 'notes'));
+        return;
+      }
+      document.getElementById('app').innerHTML = `
+        <button class="back-btn" onclick="openSubject('${subject.id}')">← ${subject.name}</button>
+        <div class="card" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div><span class="badge">${subject.name} • অধ্যায় ${chapter.num}</span><h2 style="font-size:20px; margin-top:6px;">${chapter.title}</h2></div>
+          <button class="bookmark-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark('${chapter.id}', '${tab}')">${isSaved ? '🔖 সংরক্ষিত' : '☆ সেভ করো'}</button>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn ${tab === 'notes' ? 'active' : ''}" onclick="openChapter('${chapter.id}', 'notes')">সহজ নোট</button>
+          <button class="tab-btn ${tab === 'shortcuts' ? 'active' : ''}" onclick="openChapter('${chapter.id}', 'shortcuts')">শর্টকাট ও সূত্র</button>
+          <button class="tab-btn ${tab === 'examples' ? 'active' : ''}" onclick="openChapter('${chapter.id}', 'examples')">উদাহরণ</button>
+          <button class="tab-btn ${tab === 'quiz' ? 'active' : ''}" onclick="openChapter('${chapter.id}', 'quiz')">কুইজ</button>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+    function toggleBookmark(chId, tab) {
+      if (state.bookmarks.includes(chId)) state.bookmarks = state.bookmarks.filter(id => id !== chId);
+      else state.bookmarks.push(chId);
+      saveState(); openChapter(chId, tab);
+    }
+    function goBookmarks() {
+      setActiveNav('bookmarks');
+      const app = document.getElementById('app');
+      if (state.bookmarks.length === 0) {
+        app.innerHTML = `<div class="section-head"><h3>সংরক্ষিত অধ্যায়</h3></div><div class="card empty-state"><span class="ico">🔖</span><p>এখনো কোনো অধ্যায় সেভ করোনি।</p><p style="font-size:13.5px; margin-top:4px;">পরীক্ষার আগে দ্রুত রিভিশন দিতে যেকোনো অধ্যায়ের ভেতর থেকে "সেভ করো" বাটনে ক্লিক করো।</p></div>`;
+        return;
+      }
+      app.innerHTML = `<div class="section-head"><h3>সংরক্ষিত অধ্যায়</h3><span class="badge">${state.bookmarks.length}টি</span></div>${state.bookmarks.map(id => { const found = findChapter(id); if (!found) return ''; return `<div class="chapter-item" onclick="openChapter('${found.chapter.id}', 'notes')"><div class="chapter-num">${found.subject.icon}</div><div class="chapter-info"><h4>${found.chapter.title}</h4><p>${found.subject.name} • অধ্যায় ${found.chapter.num}</p></div><span style="color:var(--primary); font-weight:700;">›</span></div>`; }).join('')}`;
+    }
+    function startQuickQuiz() {
+      setActiveNav('quickquiz');
+      const all = [];
+      SUBJECTS.forEach(s => s.chapters.forEach(c => c.quiz.forEach(q => all.push(q))));
+      const shuffled = [...all].sort(() => Math.random() - 0.5).slice(0, 10);
+      renderQuiz(shuffled, 'মিশ্র কুইজ (সব বিষয়)', goHome);
+    }
+    function renderQuiz(questions, title, onExit) {
+      let idx = 0, sessionCorrect = 0, answeredCurrent = false;
+      const keys = ['ক', 'খ', 'গ', 'ঘ'];
+      function showQ() {
+        const app = document.getElementById('app');
+        if (idx >= questions.length) {
+          const pct = Math.round((sessionCorrect / questions.length) * 100);
+          app.innerHTML = `<div class="card" style="text-align:center; padding:28px 18px;"><div style="font-size:48px;">${pct >= 60 ? '🎉' : '💪'}</div><h2 style="font-size:22px; margin:8px 0;">কুইজ সম্পন্ন!</h2><p style="font-size:16px; color:var(--text-muted); margin-bottom:16px;">${title}-এ তুমি <strong>${questions.length}টির মধ্যে ${sessionCorrect}টি</strong> সঠিক উত্তর দিয়েছো (${pct}%)।</p><div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;"><button class="btn btn-primary" onclick="startQuickQuiz()">আবার কুইজ দাও</button><button class="btn btn-outline" onclick="goHome()">হোমে ফিরে যাও</button></div></div>`;
+          return;
+        }
+        const item = questions[idx];
+        app.innerHTML = `
+          <button class="back-btn" id="exitQuizBtn">← ফিরে যাও</button>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px; color:var(--text-muted); margin-bottom:6px;"><span>${title}</span><span>প্রশ্ন ${idx + 1} / ${questions.length}</span></div>
+            <div class="quiz-progress"><div class="quiz-progress-bar" style="width:${(idx / questions.length) * 100}%"></div></div>
+            <div class="quiz-q">${item.q}</div>
+            <div id="opts">${item.opts.map((opt, i) => `<button class="quiz-opt" data-idx="${i}"><span class="opt-key">${keys[i]}</span><span>${opt}</span></button>`).join('')}</div>
+            <div id="expBox"></div>
+            <div id="nextWrap" style="margin-top:14px; text-align:right; display:none;"><button class="btn btn-primary" id="nextQBtn">${idx + 1 === questions.length ? 'ফলাফল দেখো' : 'পরবর্তী প্রশ্ন →'}</button></div>
+          </div>
+        `;
+        document.getElementById('exitQuizBtn').onclick = onExit;
+        document.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.onclick = () => {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+            const chosen = Number(btn.dataset.idx);
+            state.answered += 1;
+            document.querySelectorAll('.quiz-opt').forEach((b, i) => { b.disabled = true; if (i === item.ans) b.classList.add('correct'); else if (i === chosen) b.classList.add('wrong'); });
+            if (chosen === item.ans) { sessionCorrect += 1; state.correct += 1; state.score += 10; }
+            saveState();
+            document.getElementById('expBox').innerHTML = `<div class="quiz-exp"><strong>${chosen === item.ans ? '✅ সঠিক উত্তর! (+১০ পয়েন্ট)' : '❌ ভুল হয়েছে'}</strong><br><span>${item.exp}</span></div>`;
+            document.getElementById('nextWrap').style.display = 'block';
+          };
+        });
+        document.getElementById('nextQBtn').onclick = () => { idx += 1; answeredCurrent = false; showQ(); };
+      }
+      showQ();
+    }
+
+    const SSC_BOARD_QA = [
+      { board: 'ঢাকা বোর্ড (সাধারণ গণিত)', q: 'x + 1/x = 4 হলে, x³ + 1/x³ এর মান নির্ণয় করো।', sol: 'শর্টকাট সূত্র: k³ − 3k\n= 4³ − 3 × 4\n= 64 − 12 = 52।', tip: 'কুইক টিপ: SSC MCQ-তে x + 1/x = k দেখলেই মনে মনে k³ − 3k হিসাব করে ফেলবে!' },
+      { board: 'রাজশাহী বোর্ড (পদার্থবিজ্ঞান)', q: 'স্থির অবস্থান থেকে 5 kg ভরের একটি বস্তুতে 20 N বল 4 সেকেন্ড প্রয়োগ করলে শেষবেগ কত হবে?', sol: '১. ত্বরণ a = F / m = 20 / 5 = 4 m/s²\n২. শেষবেগ v = u + at = 0 + (4 × 4) = 16 m/s।', tip: 'টেকনিক: আগে F = ma দিয়ে ত্বরণ বের করো, তারপর v = u + at বসাও।' },
+      { board: 'চট্টগ্রাম বোর্ড (রসায়ন)', q: 'Cl⁻ (ক্লোরাইড আয়ন)-এ মোট ইলেকট্রন সংখ্যা কত? (Cl এর পারমাণবিক সংখ্যা ১৭)', sol: 'নিরপেক্ষ Cl-এ ইলেকট্রন ১৭টি।\nঋণাত্মক (−) চার্জ মানে ১টি ইলেকট্রন গ্রহণ করেছে।\nতাই মোট ইলেকট্রন = ১৭ + ১ = ১৮টি।', tip: 'মনে রাখো: মাইনাস (−) মানে ইলেকট্রন যোগ (+), আর প্লাস (+) মানে ইলেকট্রন বিয়োগ (−)!' },
+      { board: 'যশোর বোর্ড (হিসাববিজ্ঞান)', q: 'ধারে পণ্য ক্রয় ২৫,০০০ টাকা। এর জাবেদা ও হিসাব সমীকরণে প্রভাব লেখো।', sol: 'জাবেদা:\nক্রয় হিসাব (ব্যয়) — ডেবিট ২৫,০০০\nপাওনাদার হিসাব (দায়) — ক্রেডিট ২৫,০০০\nপ্রভাব: ব্যয় বাড়ায় মালিকানাস্বত্ব (E) কমবে এবং দায় (L) বাড়বে।', tip: 'টেকনিক: "ধারে ক্রয়" থাকলেই পাওনাদার (দায়) সৃষ্টি হয়।' },
+      { board: 'কুমিল্লা বোর্ড (English Grammar)', q: 'Change into Passive: "She teaches us English."', sol: 'উত্তর: We are taught English by her.\n(অথবা: English is taught to us by her.)', tip: 'টিপস: দুটি object থাকলে ব্যক্তিবাচক object (us → We) কে Subject করা সবচেয়ে সহজ।' },
+      { board: 'সিলেট বোর্ড (বাংলা ব্যাকরণ)', q: '"গুরুকে ভক্তি করো" — এখানে "গুরুকে" কোন কারকে কোন বিভক্তি?', sol: 'উত্তর: কর্মকারকে দ্বিতীয়া (কে) বিভক্তি।', tip: 'টিপস: ক্রিয়াকে "কাকে" (কাকে ভক্তি করো?) দিয়ে প্রশ্ন করলে কর্মকারক পাওয়া যায়।' }
+    ];
+
+    function goBoardQA() {
+      setActiveNav('board');
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <div class="section-head"><h3>🎯 বিগত সালের SSC বোর্ড প্রশ্ন ও সমাধান</h3><span class="badge">${SSC_BOARD_QA.length}টি নমুনা</span></div>
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;">সব বোর্ডের গুরুত্বপূর্ণ প্রশ্ন, সহজ সমাধান এবং পরীক্ষার হলে দ্রুত উত্তর করার টেকনিক।</p>
+        ${SSC_BOARD_QA.map(item => `
+          <div class="card">
+            <span class="badge" style="margin-bottom:6px; display:inline-block;">${item.board}</span>
+            <h4 style="font-size:15.5px; margin-bottom:8px;">প্রশ্ন: ${item.q}</h4>
+            <div class="example-box" style="margin-bottom:8px;">
+              <div class="e-q">✅ সহজ সমাধান</div>
+              <div class="e-step">${item.sol}</div>
+            </div>
+            <div class="shortcut-box" style="margin-bottom:0;">
+              <div class="s-label">💡 পরীক্ষার টেকনিক</div>
+              <div class="s-text">${item.tip}</div>
+            </div>
+          </div>
+        `).join('')}
+        <div class="tip-banner">
+          <strong>সরকারি পাঠ্যবই (NCTB):</strong> সম্পূর্ণ সরকারি বইগুলো একদম ফ্রিতে পড়তে ও ডাউনলোড করতে ভিজিট করো: <strong>nctb.gov.bd</strong>
+        </div>
+      `;
+    }
+
+    goHome();
+  </script>
+</body>
+</html>

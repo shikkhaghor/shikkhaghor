@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>অনুশীলনী ৬.২</title><style>
+:root{color-scheme:light;--bg:#f5f7fb;--card:#fff;--ink:#14213d;--blue:#1f45a8;--soft:#e8eefb;--warn:#fdecea;--tip:#fff5bf}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101728;--card:#18223a;--ink:#eaf0ff;--blue:#8fb0ff;--soft:#243257;--warn:#47262b;--tip:#423a17}}
+body{margin:0 auto;max-width:560px;padding:14px;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,sans-serif}
+a{color:var(--blue)}button{font:inherit;border:1px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:8px 14px;cursor:pointer}
+nav{display:flex;gap:8px;overflow-x:auto}button.on,#next{background:var(--blue);color:var(--card)}
+div.c{background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0}.f{background:var(--soft)}.w{background:var(--warn)}.t{background:var(--tip)}small{display:block;opacity:.75}
+</style></head><body><a href="index.html">← অ্যাপে ফিরে যাও</a><h2>অনুশীলনী ৬.২</h2><nav id="n"></nav><main id="m"></main><script>
+const D=[["১", "কোণের অভ্যন্তর ও বহির্ভাগ", "সংজ্ঞা ও স্বীকার্য", "নিজের ভাষায় বুঝে লেখো, সাথে চিত্র আঁকো।", [["∠POQ: OP এর যে পাশে Q এবং OQ এর যে পাশে P, তার সাধারণ অংশ অভ্যন্তর", ""], ["বাহুতে বা অভ্যন্তরে নেই এমন বিন্দু বহির্ভাগে", ""]], "চিত্র ও নাম দিতে ভুলবে না।", "দুই বিন্দু দিয়ে কয়টি সরলরেখা যায়?", "একটি"], ["২", "একই রেখার তিন বিন্দু দিয়ে উৎপন্ন কোণের নাম", "সংজ্ঞা ও স্বীকার্য", "নিজের ভাষায় বুঝে লেখো, সাথে চিত্র আঁকো।", [["A, B, C ক্রমে, B মাঝে: BA ও BC বিপরীত রশ্মি", ""], ["∠ABC সরল কোণ (180°); A বা C শীর্ষে কোণ 0°", ""]], "চিত্র ও নাম দিতে ভুলবে না।", "দুই বিন্দু দিয়ে কয়টি সরলরেখা যায়?", "একটি"], ["৩", "সন্নিহিত কোণ ও বাহু", "সংজ্ঞা ও স্বীকার্য", "নিজের ভাষায় বুঝে লেখো, সাথে চিত্র আঁকো।", [["একই শীর্ষ, একটি সাধারণ বাহু, অন্য বাহুদুটি তার বিপরীত পাশে", ""], ["∠AOC ও ∠COB: সাধারণ OC, বাকি OA, OB", ""]], "চিত্র ও নাম দিতে ভুলবে না।", "দুই বিন্দু দিয়ে কয়টি সরলরেখা যায়?", "একটি"], ["৪", "বিপ্রতীপ, পূরক, সম্পূরক, সমকোণ, সূক্ষ্মকোণ, স্থূলকোণ", "সংজ্ঞা ও স্বীকার্য", "নিজের ভাষায় বুঝে লেখো, সাথে চিত্র আঁকো।", [["বিপ্রতীপ: ছেদে সামনাসামনি, সমান। পূরক: যোগ 90°। সম্পূরক: যোগ 180°", ""], ["সমকোণ 90°, সূক্ষ্ম <90°, স্থূল 90° ও 180° এর মাঝে", ""]], "চিত্র ও নাম দিতে ভুলবে না।", "দুই বিন্দু দিয়ে কয়টি সরলরেখা যায়?", "একটি"]];
+const box=(c,h)=>'<div class="c '+c+'">'+h+'</div>';
+function show(i){const [n,q,f,why,steps,bad,tq,ta]=D[i];let k=0;
+[...document.querySelectorAll('nav button')].forEach((b,j)=>b.className=i==j?'on':'');
+m.innerHTML=box('','<b>প্রশ্ন '+n+'</b><br>'+q)+box('f','<b>কোন সূত্র?</b><br>'+f+'<small>'+why+'</small>')+'<div id="s"></div><button id="next">ধাপ দেখাও</button>'+box('w','<b>ভুল কোরো না:</b> '+bad)+box('t','<b>নিজে চেষ্টা করো:</b> '+tq+'<details><summary>উত্তর দেখো</summary>'+ta+'</details>');
+next.onclick=()=>{s.insertAdjacentHTML('beforeend',box('','<b>ধাপ '+(k+1).toLocaleString('bn')+':</b> '+steps[k][0]+'<small>'+steps[k][1]+'</small>'));if(++k==steps.length)next.hidden=true;else next.textContent='পরের ধাপ';};}
+D.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0];b.onclick=()=>show(i);n.appendChild(b);});show(0);
+</script></body></html>
